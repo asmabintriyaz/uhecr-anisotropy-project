@@ -1,26 +1,42 @@
 # Analysis plan
 
-Fill this in and commit it **before** running notebook 03 on the real sky. The commit date shows the choices were not tuned to the answer.
+These choices are fixed and committed before notebook 03 is run on the real sky.
 
-**What this can and cannot claim.** The Centaurus excess is already published, and the team project already looked at this data. This is therefore not a blind search. The test is whether each method recovers a known signal, and how strong a signal each one needs.
+## What this can and cannot claim
 
-| Choice | Proposed | Final | Reason |
-|---|---|---|---|
-| Energy thresholds scanned | 32 to 80 EeV (Auger's range); step to decide | | |
-| Circle radii scanned | 1 to 30 deg (Auger's range); step to decide | | |
-| Number of sky positions | to decide after timing one sky | | |
-| Isotropic skies | at least 1,000 | | |
-| DBSCAN baseline | the team's 15 settings, unchanged | | |
-| Exposure-corrected methods and settings | to decide in notebook 02 | | |
-| Injected excess: number of events | to decide; include about 55, close to the published excess (153 observed, 97.7 expected) | | |
-| Injected excess: spread | to decide; include a broad one near 20 deg | | |
-| False-alarm rate for every power curve | 5%, after correcting for the full search | | |
-| Tolerance for matching Auger's published counts | to decide | | |
-| Random seed | 47 | | |
+The Centaurus excess is already published, so this is not a blind search. The test is whether each method recovers a known signal, and how strong a signal each one needs.
+
+Already seen before this plan was written: the team project's results, the pair counts in notebook 01, and the event counts inside Auger's two published circles in notebook 02.
+
+## Layer 1 settings
+
+| Choice | Final | Reason |
+|---|---|---|
+| Circle scan: energy thresholds | 32 to 80 EeV in steps of 3 | Auger's range, with a coarser step to save time |
+| Circle scan: radii | 3 to 30 deg in steps of 3 | Auger's range is 1 to 30 deg |
+| Circle scan: sky positions | about 3,400, roughly 3 deg apart | Much smaller than the 15 to 30 deg scales of interest |
+| Circle scan: statistic | Largest Li-Ma significance anywhere in the scan | Same statistic as Auger |
+| DBSCAN baseline | The team's 15 settings on all events, unchanged | Tests the original method as it was |
+| Exposure correction | Declination rescaled so an isotropic sky becomes uniform | Lets standard methods run without seeing the detector's coverage |
+| Corrected DBSCAN, HDBSCAN and kNN: energy thresholds | 32, 40 and 50 EeV | The team's thresholds, chosen before this analysis |
+| Corrected DBSCAN, HDBSCAN and kNN: other settings | Tuned on simulated skies only, then added here before the real run | Avoids tuning on the real sky |
+| Isotropic skies | 1,000 | Smallest possible p-value is about 0.001 |
+| Planted events | 30, 60, 90, 120 and 180, all at E >= 38 EeV | Covers weak to strong; about 90 at 15 deg matches the Centaurus A count |
+| Planted spread | 5, 10, 15 and 20 deg | Compact to broad |
+| Planted positions | Random, following the exposure | Power should not depend on one part of the sky |
+| Skies per combination | 100 | Gives an uncertainty of at most about 5 percentage points |
+| False-alarm rate | 5%, after correcting for every setting a method tries | Same rule for every method |
+| Random seed | 47 | Reproducibility |
+
+The scan steps include 38 and 41 EeV, and 24 and 27 deg, which are the published best values. A step of 3 from 32 EeV and from 3 deg gives these, but the published values were known when the steps were chosen.
+
+## Exposure model check
+
+Passed in notebook 02: expected counts agree with the published values to within 0.4 events. No tolerance was fixed before the check.
 
 ## Changes after the first real-sky run
 
-Record the date, the change and the reason. "None" is a valid entry.
+None so far.
 
 ## Layers
 
