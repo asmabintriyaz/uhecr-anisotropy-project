@@ -1,0 +1,14 @@
+# data is downloaded, never committed
+data/*
+!data/README.md
+!data/download.py
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+.vscode/
+.DS_Store
+Thumbs.db
