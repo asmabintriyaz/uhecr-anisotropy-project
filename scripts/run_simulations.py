@@ -27,6 +27,7 @@ N = len(m.ENERGY)
 COUNTS = (30, 60, 90, 120, 180)
 SPREADS = (5, 10, 15, 20)
 SKIES = 100                                     # per combination of count and spread
+N_RETEST = 1000                                 # new skies for the Centaurus-like case (see ANALYSIS_PLAN.md)
 N_CHECK = 1000                                  # isotropic skies for the false-alarm check
 
 
@@ -45,6 +46,13 @@ def planted_sky(job):
     rng = np.random.default_rng([SEED, 2, count, spread, i])
     centre = fake_sky(1, rng)[0]                # random position, following the exposure
     return every_method(plant(fake_sky(N, rng), m.ENERGY, centre, count, spread, rng))
+
+
+def retest_sky(i):
+    """The Centaurus-like case again (90 events, 15 degrees), on skies not used before."""
+    rng = np.random.default_rng([SEED, 4, i])
+    centre = fake_sky(1, rng)[0]
+    return every_method(plant(fake_sky(N, rng), m.ENERGY, centre, 90, 15, rng))
 
 
 def alternative_nulls(kind):
@@ -80,6 +88,7 @@ def main():
         "corrected_knn_null": (m.corrected_knn, null_skies),
         "false_alarm_scores": (check_sky, lambda: range(N_CHECK)),
         "planted_scores": (planted_sky, lambda: grid),
+        "retest_scores": (retest_sky, lambda: range(N_RETEST)),
         "team_null_shuffled": (m.team_dbscan, lambda: alternative_nulls("shuffled")),
         "team_null_smoothed": (m.team_dbscan, lambda: alternative_nulls("smoothed")),
     }

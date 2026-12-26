@@ -63,6 +63,23 @@ Passed in notebook 02: expected counts agree with the published values to within
 
 The search settings and the rules for judging results have not changed. One check was added to notebook 04 after its results were seen: the comparison of simulated skies now shows how far each p-value moves when the skies are redrawn, and repeats the geometry-based test with a second set of 1,000 skies. It was added because the geometry-based p-value (0.035) looked borderline, and it is.
 
+## Retest of the Centaurus-like case
+
+Written on 26 December 2026, before the retest is run.
+
+**Why:** the team's DBSCAN detected 41 of 100 Centaurus-like hotspots, while the team report found only 23% (10 deg) and 17% (20 deg) for 80 events, from 30 skies each. An exploratory check with 200 other skies at 90 events and 15 deg gave 32% for the team's DBSCAN. No other method was scored in that check. So this retest was decided after seeing results.
+
+| Choice | Fixed value |
+|---|---|
+| Case | 90 events at E >= 38 EeV, 15 deg spread, made the same way as before |
+| New skies | 1,000, run once, with no skies added or removed afterwards |
+| Why 1,000 | The 95% interval is at most about 3 points either side |
+| Methods | All five, unchanged, on the same 1,000 skies |
+| Seeds | [47, 4, 0] to [47, 4, 999], not used before |
+| Detected | Corrected p-value of 0.05 or less, against the same 1,000 isotropic skies as before |
+
+**Reporting:** the 1,000 new skies are the main result for this case, whatever they show. The first 100 skies are reported separately and never pooled with them. The 200 exploratory skies are not used as a result. The other 19 combinations keep their 100 skies each.
+
 ## Layers
 
 1. Hotspot: Auger, E >= 32 EeV, 2,635 events
