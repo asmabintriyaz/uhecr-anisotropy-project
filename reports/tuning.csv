@@ -1,0 +1,14 @@
+method,setting,"90 events, 15 deg","60 events, 10 deg"
+DBSCAN,quantile 0.95,0.91,0.785
+DBSCAN,quantile 0.975,0.84,0.72
+DBSCAN,quantile 0.99,0.945,0.925
+DBSCAN,quantile 0.999,0.94,0.955
+HDBSCAN,"min_cluster_size 15, min_samples 20",0.735,0.755
+HDBSCAN,"min_cluster_size 15, min_samples 40",0.81,0.765
+HDBSCAN,"min_cluster_size 25, min_samples 20",0.76,0.705
+HDBSCAN,"min_cluster_size 25, min_samples 40",0.78,0.705
+HDBSCAN,"min_cluster_size 40, min_samples 20",0.75,0.64
+HDBSCAN,"min_cluster_size 40, min_samples 40",0.775,0.725
+kNN,"team: 5, 10, 20",0.335,0.47
+kNN,"chosen: 25, 50, 100, 150",0.92,0.905
+kNN,"wide: 100, 200, 300",0.95,0.935

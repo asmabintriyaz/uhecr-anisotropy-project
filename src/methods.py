@@ -86,7 +86,7 @@ def flatten(sky):
     """Stretch declination so that an isotropic sky, seen by Auger, becomes uniform."""
     ra, dec = to_radec(sky)
     z = 2 * np.interp(np.sin(np.radians(dec)), SIN_GRID, RUNNING_TOTAL) - 1
-    return to_unit(ra, np.degrees(np.arcsin(np.clip(z, -1, 1))))     # clip: rounding can give 1.0000000002
+    return to_unit(ra, np.degrees(np.arcsin(np.clip(z, -1, 1))))     # clip: rounding can push z just past 1
 
 
 def crowded(n, eps, quantile=CROWDED):
