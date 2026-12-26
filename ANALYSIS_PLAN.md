@@ -8,6 +8,8 @@ The Centaurus excess is already published, so this is not a blind search. The te
 
 Already seen before this plan was written: the team project's results, the pair counts in notebook 01, and the event counts inside Auger's two published circles in notebook 02.
 
+Seen after this plan was first committed, and before the full real-sky run: the team's DBSCAN was run on the real sky while the baseline was being rebuilt. Its 15 cluster sizes match the team's exactly. Its corrected p-value was about 0.21, 0.06 or 0.03, depending on which simulated skies it was compared with (the team's smoothed ones, shuffled real declinations, or this project's geometry-based ones). The baseline settings were already fixed, and nothing was changed as a result. No other method had been run on the real sky.
+
 ## Layer 1 settings
 
 | Choice | Final | Reason |
@@ -29,6 +31,29 @@ Already seen before this plan was written: the team project's results, the pair 
 | Random seed | 47 | Reproducibility |
 
 The scan steps include 38 and 41 EeV, and 24 and 27 deg, which are the published best values. A step of 3 from 32 EeV and from 3 deg gives these, but the published values were known when the steps were chosen.
+
+### Settings tuned on simulated skies
+
+Added on 26 December 2026, before the full real-sky run.
+
+| Choice | Final | Reason |
+|---|---|---|
+| Corrected DBSCAN: radii | 10, 15, 20 and 25 deg | The team's scales without 30 deg |
+| Corrected DBSCAN: minPts | Just above the 99th percentile of the neighbour count expected by chance | A spot this crowded happens by luck about 1% of the time |
+| Corrected HDBSCAN | min_cluster_size 25, min_samples 40 | Chosen by tuning |
+| Corrected HDBSCAN: score | How overfull the best cluster's circle is, in standard deviations | Cluster size separated planted skies from empty ones poorly |
+| Corrected kNN | k = 25, 50, 100 and 150; the score is the highest density around any event | Reaches the 15 to 30 deg scales of interest, which the team's k = 5 to 20 did not |
+
+These were chosen with an exploratory script that was not kept. `scripts/tune.py` was written afterwards to check them on new simulated skies. Its results are in `reports/tuning.csv`. The settings were not changed after it ran, whatever it showed.
+
+### How results are judged
+
+- **One p-value per method.** Each setting's score is compared with 1,000 isotropic skies. The smallest p-value over the method's settings is then corrected by giving every isotropic sky the same choice (min-p method). `corrected_p` in `src/methods.py` does this.
+- **Detected** means a corrected p-value of 0.05 or less.
+- **False alarms** are counted on 1,000 further isotropic skies, not the 1,000 used to set the p-values.
+- **Every method sees the same planted skies.** The headline comparison is 90 planted events with a 15 deg spread.
+- **Threshold for each method:** the smallest planted count from which it detects at least 80% of skies.
+- **Choice of simulated sky:** the team's DBSCAN is also compared with shuffled and smoothed declinations. This is a robustness check, and the geometry-based result is the main one.
 
 ## Exposure model check
 
