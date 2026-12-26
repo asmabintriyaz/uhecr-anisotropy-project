@@ -1,4 +1,4 @@
-**After correcting for the detector's uneven sky coverage and choosing suitable scales and energy cuts, DBSCAN and kNN find a simulated Centaurus-like hotspot in 96 to 97 of 100 skies, level with the physicists' own circle scan (96). The original DBSCAN finds 41.**
+**After correcting for the detector's uneven sky coverage and choosing suitable scales and energy cuts, DBSCAN and kNN find a simulated Centaurus-like hotspot in 96% to 97% of skies, level with the physicists' own circle scan (97%). The original DBSCAN finds 30%.**
 
 # Ultra High Energy: is the cosmic-ray sky anisotropic?
 
@@ -16,7 +16,7 @@ python data/download.py      # fetches the event file from Zenodo
 python -m pytest             # checks the helpers
 ```
 
-Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`. Before `04_evaluation`, run this once to score the simulated skies (about 25 minutes on a laptop):
+Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`. Before `04_evaluation`, run this once to score the simulated skies (about 30 minutes on a laptop):
 
 ```bash
 python scripts/run_simulations.py
@@ -28,11 +28,13 @@ python scripts/run_simulations.py
 
 | Method | Corrected p-value, real sky | Detects a Centaurus-like hotspot (90 events, 15° spread) |
 |---|---|---|
-| Corrected kNN | 0.011 | 96 of 100 |
-| Corrected DBSCAN | 0.019 | 97 of 100 |
-| Corrected HDBSCAN | 0.033 | 80 of 100 |
-| Team DBSCAN (baseline) | 0.035 | 41 of 100 |
-| Circle scan (Auger's method) | 0.039 | 96 of 100 |
+| Corrected kNN | 0.011 | 95.8% |
+| Corrected DBSCAN | 0.019 | 97.0% |
+| Corrected HDBSCAN | 0.033 | 84.1% |
+| Team DBSCAN (baseline) | 0.035 | 30.4% |
+| Circle scan (Auger's method) | 0.039 | 96.9% |
+
+The last column comes from 1,000 new simulated skies, fixed in the analysis plan before they were run. An earlier set of 100 skies gave 96, 97, 80, 41 and 96 in the same order. The 41 looked high next to the team's own tests, which is why the case was retested.
 
 - With no position given to it, the circle scan's strongest circle is 2.5° from Centaurus A.
 - The baseline's best cluster is centred 36° from Centaurus A, near the south celestial pole, where the detector looks longest. Its p-value also depends on how the empty skies are simulated: 0.035 with skies built from detector geometry, 0.154 with skies smoothed from the data.

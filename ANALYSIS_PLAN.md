@@ -80,6 +80,8 @@ Written on 26 December 2026, before the retest is run.
 
 **Reporting:** the 1,000 new skies are the main result for this case, whatever they show. The first 100 skies are reported separately and never pooled with them. The 200 exploratory skies are not used as a result. The other 19 combinations keep their 100 skies each.
 
+**After the run:** done once, as planned, on 26 December 2026. The results are in section 3 of notebook 04.
+
 ## Layers
 
 1. Hotspot: Auger, E >= 32 EeV, 2,635 events
