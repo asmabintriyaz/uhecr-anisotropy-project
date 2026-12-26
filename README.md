@@ -1,4 +1,4 @@
-**First finding: the detector's uneven sky coverage alone creates a false 32% excess of close event pairs. The main result is not available yet.**
+**After correcting for the detector's uneven sky coverage and choosing suitable scales and energy cuts, DBSCAN and kNN find a simulated Centaurus-like hotspot in 96 to 97 of 100 skies, level with the physicists' own circle scan (96). The original DBSCAN finds 41.**
 
 # Ultra High Energy: is the cosmic-ray sky anisotropic?
 
@@ -16,7 +16,29 @@ python data/download.py      # fetches the event file from Zenodo
 python -m pytest             # checks the helpers
 ```
 
-Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`. Only `01_eda` is complete so far.
+Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`. Before `04_evaluation`, run this once to score the simulated skies (about 25 minutes on a laptop):
+
+```bash
+python scripts/run_simulations.py
+```
+
+## Results so far (Layer 1)
+
+![Share of planted hotspots detected by each method](reports/figures/detection_power.png)
+
+| Method | Corrected p-value, real sky | Detects a Centaurus-like hotspot (90 events, 15° spread) |
+|---|---|---|
+| Corrected kNN | 0.011 | 96 of 100 |
+| Corrected DBSCAN | 0.019 | 97 of 100 |
+| Corrected HDBSCAN | 0.033 | 80 of 100 |
+| Team DBSCAN (baseline) | 0.035 | 41 of 100 |
+| Circle scan (Auger's method) | 0.039 | 96 of 100 |
+
+- With no position given to it, the circle scan's strongest circle is 2.5° from Centaurus A.
+- The baseline's best cluster is centred 36° from Centaurus A, near the south celestial pole, where the detector looks longest. Its p-value also depends on how the empty skies are simulated: 0.035 with skies built from detector geometry, 0.154 with skies smoothed from the data.
+- The detector's coverage alone creates a false 32% excess of close event pairs.
+
+This recovers a published excess from the same data. It is not a discovery, the five p-values are not independent, and none of this identifies Centaurus A as the source.
 
 ## About this project
 
@@ -26,7 +48,7 @@ I am rebuilding it on my own to practise the methods we learned in class and to 
 
 | Layer | Question | Data | Status |
 |---|---|---|---|
-| 1. Hotspot | Which methods detect the Centaurus excess? | Auger, E ≥ 32 EeV, 2,635 events | In progress |
+| 1. Hotspot | Which methods detect the Centaurus excess? | Auger, E ≥ 32 EeV, 2,635 events | Analysis complete, paper next |
 | 2. Dipole | Can they detect a broad, faint pattern? | Auger, E ≥ 8 EeV, about 30,000 events | Planned |
 | 3. North | Can they recover the Telescope Array hotspot? | Telescope Array, E > 57 EeV, 72 events | Planned |
 | 4. Learned detector | Does a neural network trained on simulated skies do better? | Simulations | Planned |
@@ -51,7 +73,8 @@ No data is stored in this repository. See `data/README.md` for the licence.
 ```
 data/               download script; the data itself is not committed
 notebooks/          the analysis, in order
-src/                loading, sphere geometry, plotting, published reference values
+scripts/            settings check and simulated-sky scoring
+src/                loading, sphere geometry, simulation, search methods, plotting
 tests/              checks on the helpers
 reports/figures/    figures for the paper and the findings site
 ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
@@ -59,7 +82,7 @@ ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. The scaffold (loading, plotting helpers, tests) was written with AI assistance (Claude, Anthropic), which also guided the analysis and helped edit the written findings.
+The code in this repository is written from scratch, with the team version as the baseline. It was built with AI assistance (Claude, Anthropic). Claude wrote the scaffold, the scripts, the shared methods module, the notebook explanations, the real-sky section of notebook 03 and notebook 04. It also guided the rest of the analysis and helped write the findings.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 

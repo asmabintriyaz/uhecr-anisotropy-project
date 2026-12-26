@@ -61,7 +61,7 @@ Passed in notebook 02: expected counts agree with the published values to within
 
 ## Changes after the first real-sky run
 
-None so far.
+The search settings and the rules for judging results have not changed. One check was added to notebook 04 after its results were seen: the comparison of simulated skies now shows how far each p-value moves when the skies are redrawn, and repeats the geometry-based test with a second set of 1,000 skies. It was added because the geometry-based p-value (0.035) looked borderline, and it is.
 
 ## Layers
 
