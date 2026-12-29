@@ -16,11 +16,13 @@ python data/download.py      # fetches the event file from Zenodo
 python -m pytest             # checks the helpers
 ```
 
-Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`. Before `04_evaluation`, run this once to score the simulated skies (about 30 minutes on a laptop):
+Then run the notebooks in order: `01_eda`, `02_preprocessing`, `03_modelling`, `04_evaluation`, `05_ablation`. Before `04_evaluation`, run this once to score the simulated skies (about 30 minutes on a laptop):
 
 ```bash
 python scripts/run_simulations.py
 ```
+
+`05_ablation` scores its own skies the first time it runs, which takes about 45 minutes. After that it uses the saved results.
 
 ## Results so far (Layer 1)
 
