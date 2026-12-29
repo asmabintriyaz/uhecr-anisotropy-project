@@ -82,6 +82,31 @@ Written on 26 December 2026, before the retest is run.
 
 **After the run:** done once, as planned, on 26 December 2026. The results are in section 3 of notebook 04.
 
+## Which fix mattered most (notebook 05)
+
+Written on 29 December 2026, before any of these combinations were scored on skies with a hotspot. Only the running time was checked, on six empty skies.
+
+**Why:** corrected DBSCAN detects 970 of 1,000 Centaurus-like hotspots and the team's DBSCAN 304, but several things were changed at once. This test takes them apart. It was planned after seeing those two results.
+
+| Fix | Off (team) | On (corrected) |
+|---|---|---|
+| Evening out the sky | Original positions | Declinations rescaled by the exposure |
+| Energy cuts | All events (32 EeV and up) | 32, 40 and 50 EeV |
+| Cluster settings | The team's 5 radii with 3 minPts each | 4 radii (10 to 25 deg), minPts just above the 99th percentile expected by chance on an even sky |
+
+- **Combinations:** all 8 ways to switch the three fixes on and off. All off is the team's DBSCAN and all on is corrected DBSCAN.
+- **The team's minPts with energy cuts:** scaled by the share of events left and rounded, because the team's numbers were set for all 2,635 events. This is a new choice. It affects two of the eight combinations.
+- **The new minPts without evening out:** left as they are, although they assume an even sky. That mismatch is part of what the test measures.
+- **Cluster settings count as one fix.** The radii and minPts changed together, so this test cannot separate them.
+- **Skies:** the same ones as in notebook 04. 1,000 empty skies set the p-values, 1,000 others count false alarms, and the 1,000 retest skies (90 events, 15 deg) measure detection. The real sky is not used.
+- **Detected** means a corrected p-value of 0.05 or less, as before.
+- **Check before reading any result:** all off must give 304 and all on must give 970, exactly.
+- **Main result:** the average effect of each fix, which is the change in detection rate from switching it on, averaged over the four combinations of the other two.
+- **Also reported:** all 8 detection and false-alarm rates, each fix added alone to the team's version, and each fix removed alone from the corrected version.
+- **Uncertainty:** 95% ranges from 10,000 paired bootstrap redraws of the 1,000 skies.
+- **Mattered most** means the largest average effect, if the 95% range of its lead over the second largest does not include zero. Otherwise it is a tie. If a fix helps in some combinations and hurts in others, that is reported alongside the average.
+- **Limit:** the answer is for this one kind of hotspot, and for DBSCAN only.
+
 ## Layers
 
 1. Hotspot: Auger, E >= 32 EeV, 2,635 events
