@@ -84,7 +84,7 @@ ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. It was built with AI assistance (Claude, Anthropic). Claude wrote the scaffold, the scripts, the shared methods module, the notebook explanations, the real-sky section of notebook 03 and notebook 04. It also guided the rest of the analysis and helped write the findings.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts and most of the explanations in the notebooks. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 
