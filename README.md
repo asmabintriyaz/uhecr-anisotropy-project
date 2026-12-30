@@ -32,6 +32,8 @@ python scripts/run_simulations.py
 python data/download.py --dipole      # fetches the 32,187 events from Auger's public data page
 ```
 
+`07_dipole_modelling` comes next. The first time, it scores 1,000 empty skies with each of the three searches, and kNN alone takes about 11 minutes. After that it uses the saved results.
+
 ## Results so far (Layer 1)
 
 ![Share of planted hotspots detected by each method](reports/figures/detection_power.png)
@@ -68,14 +70,18 @@ I am rebuilding it on my own to practise the methods we learned in class and to 
 
 ## Data
 
-**In use:** 2,635 cosmic rays with energy of 32 EeV or more, recorded by the Pierre Auger Observatory from 2004 to 2020.
+**Layer 1:** 2,635 cosmic rays with energy of 32 EeV or more, recorded by the Pierre Auger Observatory from 2004 to 2020.
 
 - Paper: The Pierre Auger Collaboration, *Astrophys. J.* 935, 170 (2022), [doi:10.3847/1538-4357/ac7d4e](https://doi.org/10.3847/1538-4357/ac7d4e)
 - Data: [doi:10.5281/zenodo.6759610](https://doi.org/10.5281/zenodo.6759610)
 
+**Layer 2:** 32,187 cosmic rays with energy of 8 EeV or more, recorded by the same observatory from 2004 to 2016.
+
+- Paper: The Pierre Auger Collaboration, *Science* 357, 1266 (2017), [doi:10.1126/science.aan4338](https://doi.org/10.1126/science.aan4338)
+- Data: [Auger's data page](https://www.auger.org/science/public-data/data-and-tables)
+
 **Planned:**
 
-- Dipole: The Pierre Auger Collaboration, *Science* 357, 1266 (2017), [doi:10.1126/science.aan4338](https://doi.org/10.1126/science.aan4338), with the event list on [Auger's data page](https://www.auger.org/science/public-data/data-and-tables)
 - North: R. U. Abbasi et al. (Telescope Array), *Astrophys. J. Lett.* 790, L21 (2014), [arXiv:1404.5890](https://arxiv.org/abs/1404.5890)
 
 No data is stored in this repository. See `data/README.md` for the licence.
@@ -91,12 +97,12 @@ tests/              checks on the helpers
 reports/figures/    figures for the paper and the findings site
 docs/               the findings site
 paper/              the paper as a PDF
-ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
+ANALYSIS_PLAN.md    choices for the real-sky searches, and any changes to them
 ```
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. In notebook 06, I wrote the analysis code from Claude's hints and starter cells, and Claude wrote the text and the last check.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. In notebook 06, I wrote the analysis code from Claude's hints and starter cells, and Claude wrote the text and the last check. Notebook 07 was made in the same way: I wrote the analysis code, and Claude wrote most of the text, the maps and the table that compares the searches. Another AI assistant helped with some of the text in notebook 07.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 

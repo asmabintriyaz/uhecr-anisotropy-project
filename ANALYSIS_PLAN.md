@@ -167,6 +167,18 @@ The published result was known when these were chosen, including the dipole's st
 - **Coverage accuracy, settled on 30 December 2026 before any test on the real sky:** a mistake in the coverage may fake a north-south dipole of at most 0.5%. That is less than half of what luck gives (1.3%) and about a fifth of the north-south part of the published dipole (2.6%). The known error left is the rounding of the latitude, about 0.3%.
 - **To stay within it:** the event weights are always used on the real sky, because the paper says that ignoring the tilt of the array fakes 0.4%. The simulated skies for Layer 2 also correct a shift of about 0.03 deg in Layer 1's `fake_sky`, which fakes about 0.3%.
 - **Changes:** settings may change after tests on simulated skies. Every change is listed here, with its reason, before the real run.
+- **How the weights are used, settled on 30 December 2026 before any hotspot method was run on the real sky:** the weights are scaled to average 1, and each search adds up weights instead of counting events. DBSCAN and kNN round a total weight to the nearest whole event when they compare it with minPts or k. The empty skies have no weights, so there they still count events.
+- **Settings final, 30 December 2026:** after the tests on simulated skies, every setting in the table above stays as it was. Each search is run once on the real sky with these settings.
+
+### Change to the order: the real sky was searched before this plan was public
+
+On 30 December 2026, Asma ran the three searches on the real sky by mistake before the last changes to this plan were on GitHub.
+
+- **Already public before the run:** the search settings, the rule that the event weights are always used, the coverage rule and the predictions for simulated skies.
+- **Not public before the run:** the two points above on how the weights are used and that the settings are final, and the code that adds up weights (`src/dipole.py`). They were written before the run, but nothing public proves it.
+- **Never written down:** which searches were expected to notice the real dipole, so there are no predictions for the real sky.
+- **No distance limit:** no rule said how close the best circle must be to count as locating the dipole. A limit of 30 deg had been suggested, but it was not recorded. Both best circles are further away than that, at 38 and 32 deg, so neither is called a location.
+- **Nothing was changed after the run.** Claude repeated it once with the same code and settings to check the numbers, and got the same results.
 
 ## Layers
 
