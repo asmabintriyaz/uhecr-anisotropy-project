@@ -34,7 +34,15 @@ python data/download.py --dipole      # fetches the 32,187 events from Auger's p
 
 `07_dipole_modelling` comes next. The first time, it scores 1,000 empty skies with each of the three searches, and kNN alone takes about 11 minutes. After that it uses the saved results.
 
-## Results so far (Layer 1)
+Before `08_dipole_evaluation`, run this once to score another 6,400 simulated skies (about 2 hours on a laptop). It can be stopped and started again:
+
+```bash
+python scripts/run_dipole_simulations.py
+```
+
+## Results
+
+### Layer 1: the hotspot
 
 ![Share of planted hotspots detected by each method](reports/figures/detection_power.png)
 
@@ -53,6 +61,27 @@ The last column comes from 1,000 new simulated skies, fixed in the analysis plan
 - The detector's coverage alone creates a false 32% excess of close event pairs.
 
 This recovers a published excess from the same data. It is not a discovery, the five p-values are not independent, and none of this identifies Centaurus A as the source.
+
+### Layer 2: the dipole
+
+![Share of hidden dipoles detected by each method, for five dipole strengths](reports/figures/dipole_power.png)
+
+The same three searches, without energy cuts, on the 6.5% dipole that Auger published in 2017. "As built" keeps the hotspot sizes from Layer 1. "Widened" lets each search look at a much larger part of the sky.
+
+| Method | Corrected p-value, real sky | Detects a 6.5% dipole (1,000 simulated skies) |
+|---|---|---|
+| Circle scan, as built | 0.101 | 55.7% |
+| Circle scan, widened | 0.001 | 99.9% |
+| Corrected DBSCAN, as built | 0.003 | 93.2% |
+| Corrected DBSCAN, widened | 0.001 | 99.8% |
+| Corrected kNN, as built | 0.036 | 66.1% |
+| Corrected kNN, widened | 0.002 | 99.7% |
+
+- With only 2,635 events, as in Layer 1, no search detects this dipole in more than 20% of skies.
+- A detection only means that the sky is uneven. The searches don't measure the dipole's strength or locate its direction.
+- The real sky was searched by mistake before the last changes to the plan were public. `ANALYSIS_PLAN.md` says what was and wasn't public by then.
+
+This dipole was already known, so this is a test of the methods and not a discovery.
 
 ## About this project
 
@@ -102,7 +131,7 @@ ANALYSIS_PLAN.md    choices for the real-sky searches, and any changes to them
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. In notebook 06, I wrote the analysis code from Claude's hints and starter cells, and Claude wrote the text and the last check. Notebook 07 was made in the same way: I wrote the analysis code, and Claude wrote most of the text, the maps and the table that compares the searches. Another AI assistant helped with some of the text in notebook 07.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. In notebook 06, I wrote the analysis code from Claude's hints and starter cells, and Claude wrote the text and the last check. Notebook 07 was made in the same way: I wrote the analysis code, and Claude wrote most of the text, the maps and the table that compares the searches. Another AI assistant helped with some of the text in notebook 07. In notebook 08, I wrote the analysis code from Claude's hints and starter cells, except in Step 2, which Claude completed. The predictions there are the ones I gave Claude in our chat before the searches were run on any sky with a dipole, as recorded in `ANALYSIS_PLAN.md`. Claude also wrote the text, partly from my answers, and the figures.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 

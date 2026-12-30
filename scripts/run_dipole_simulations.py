@@ -1,6 +1,6 @@
 """Score the simulated skies that notebook 08 needs. Run once, before notebook 08.
 
-    python scripts/run_dipole_simulations.py        # about 3 hours with 4 workers
+    python scripts/run_dipole_simulations.py        # about 2 hours with 4 workers
 
 Progress is saved in data/processed/ after every 100 skies, so the script can be stopped with Ctrl+C
 and started again. Delete a file to redo it. No part uses the real sky.
