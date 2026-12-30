@@ -96,7 +96,7 @@ ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. For notebook 06, Claude wrote the text, the starter cells and the last check, and the analysis code was completed from its hints.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. In notebook 06, I wrote the analysis code from Claude's hints and starter cells, and Claude wrote the text and the last check.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 
