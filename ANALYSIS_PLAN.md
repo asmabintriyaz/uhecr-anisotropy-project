@@ -163,7 +163,9 @@ The published result was known when these were chosen, including the dipole's st
 
 - **As built and widened are separate methods,** each with its own corrected p-value.
 - **First gate:** on the real file, the weighted Rayleigh test must give a strength of 4.6 to 4.8% and a direction of 95 to 105 deg. If not, nothing else is run on the real sky until the mistake is found.
-- **Still open:** how accurate the rebuilt coverage must be. This is fixed in notebook 06, using simulated skies, before any hotspot method is run on the real sky.
+- **Coverage:** one curve from geometry, up to 80 deg from overhead. The 2017 paper says the array catches every shower above 4 EeV in that range.
+- **Coverage accuracy, settled on 30 December 2026 before any test on the real sky:** a mistake in the coverage may fake a north-south dipole of at most 0.5%. That is less than half of what luck gives (1.3%) and about a fifth of the north-south part of the published dipole (2.6%). The known error left is the rounding of the latitude, about 0.3%.
+- **To stay within it:** the event weights are always used on the real sky, because the paper says that ignoring the tilt of the array fakes 0.4%. The simulated skies for Layer 2 also correct a shift of about 0.03 deg in Layer 1's `fake_sky`, which fakes about 0.3%.
 - **Changes:** settings may change after tests on simulated skies. Every change is listed here, with its reason, before the real run.
 
 ## Layers
