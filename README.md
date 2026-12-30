@@ -26,6 +26,12 @@ python scripts/run_simulations.py
 
 `05_ablation` scores its own skies the first time it runs, which takes about 45 minutes. After that it uses the saved results.
 
+`06_dipole_data` starts Layer 2 and needs a second event file:
+
+```bash
+python data/download.py --dipole      # fetches the 32,187 events from Auger's public data page
+```
+
 ## Results so far (Layer 1)
 
 ![Share of planted hotspots detected by each method](reports/figures/detection_power.png)
@@ -55,7 +61,7 @@ I am rebuilding it on my own to practise the methods we learned in class and to 
 | Layer | Question | Data | Status |
 |---|---|---|---|
 | 1. Hotspot | Which methods detect the Centaurus excess? | Auger, E ≥ 32 EeV, 2,635 events | Complete |
-| 2. Dipole | Can they detect a broad, faint pattern? | Auger, E ≥ 8 EeV, about 30,000 events | Planned |
+| 2. Dipole | Can they detect a broad, faint pattern? | Auger, E ≥ 8 EeV, 32,187 events | In progress |
 | 3. North | Can they recover the Telescope Array hotspot? | Telescope Array, E > 57 EeV, 72 events | Planned |
 | 4. Learned detector | Does a neural network trained on simulated skies do better? | Simulations | Planned |
 | 5. Full sky | What does a combined map look like? | Auger and Telescope Array | Planned, exploratory |
@@ -90,7 +96,7 @@ ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions. For notebook 06, Claude wrote the text, the starter cells and the last check, and the analysis code was completed from its hints.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 

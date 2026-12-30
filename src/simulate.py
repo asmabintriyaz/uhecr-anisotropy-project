@@ -8,9 +8,9 @@ LATITUDE = -35.2                                # Auger's latitude, degrees
 NORTH_LIMIT = np.sin(np.radians(44.8))          # sin(dec) of the northern edge
 
 
-def exposure(dec_deg, max_zenith):
+def exposure(dec_deg, max_zenith, latitude=LATITUDE):
     """Relative time each declination is in view, up to a maximum zenith angle (Sommers 2001)."""
-    lat, dec, zen = np.radians(LATITUDE), np.radians(dec_deg), np.radians(max_zenith)
+    lat, dec, zen = np.radians(latitude), np.radians(dec_deg), np.radians(max_zenith)
     x = (np.cos(zen) - np.sin(lat) * np.sin(dec)) / (np.cos(lat) * np.cos(dec))
     h = np.arccos(np.clip(x, -1, 1))
     return np.cos(lat) * np.cos(dec) * np.sin(h) + h * np.sin(lat) * np.sin(dec)
