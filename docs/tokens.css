@@ -1,0 +1,18 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem;
+  --text-hero: min(9.4vw, 14.5svh, 11rem); --text-section: clamp(2.25rem, 4.2vw, 4.25rem); --text-figure: clamp(4.5rem, 10vw, 10rem); --text-close: clamp(2.5rem, 6vw, 6.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 140ms; --dur-short: 240ms; --dur-slide: 900ms; --ease-slide: cubic-bezier(0.65, 0, 0.2, 1);
+  --color-paper: oklch(0% 0 0); --color-paper-2: oklch(17% 0.045 305); --color-paper-3: oklch(25% 0.075 305);
+  --color-ink: oklch(97% 0.014 75); --color-ink-2: oklch(86% 0.022 50); --color-muted: oklch(73% 0.035 330); --color-rule: oklch(97% 0.014 75 / 0.42); --color-track: oklch(40% 0.11 312);
+  --color-accent: #fa9107; --color-accent-ink: oklch(16% 0.05 300); --color-focus: oklch(87% 0.12 205);
+  --color-ember: #e35833; --color-rose: #992865; --color-violet: #450a69; --color-cyan: oklch(87% 0.12 205);
+  --color-yellow: #fa9107; --color-one: #450a69; --color-two: #ba0c69; --color-three: #e95200;
+  --color-band: linear-gradient(90deg, #450a69, #ba0c69 33%, #e95200 67%, #fa9107);
+  --color-button: oklch(47% 0.2 312); --color-button-hover: oklch(56% 0.21 314); --color-lilac: oklch(80% 0.12 314);
+  --color-scale: linear-gradient(90deg, #3f0966, #450a69 4%, #992865 30%, #e35833 61%, #fa9008 80%, #fbc926);
+  --color-line: oklch(70% 0.06 310 / 0.2); --color-edge: oklch(88% 0.05 330 / 0.55);
+  --font-display: "Switzer", ui-sans-serif, sans-serif; --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; --font-symbol: Cambria, "STIX Two Text", Georgia, serif; --font-body: "Switzer", ui-sans-serif, sans-serif;
+  --container: 1440px; --gutter: 56px; --gap-columns: 40px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 168px;
+  --radius-card: 0px; --radius-pill: 0px; --rail: 76px; --rule-hair: 1px; --tracking-display: -0.03em;
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultra-high-energy cosmic rays: could our search have found a hotspot?</title>
+<meta name="description" content="My team searched the sky for hotspots of ultra-high-energy cosmic rays and found nothing significant. This is how I tested whether our search could have. Hide a hotspot and try it yourself.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='9' fill='%2357106e'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23fca50a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.deck .panel { position: static; visibility: visible; opacity: 1; display: grid; } .rail, .bay { display: none; }</style></noscript>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <strong>Asma Riyaz</strong>
+  <nav aria-label="Project links">
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf">Paper</a>
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene hero" data-scene="hero">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="pin">
+    <div class="container title">
+      <h1>Ultra-high-energy cosmic rays</h1>
+      <div class="under">
+        <p class="lead">My team searched the sky for where they come from and found nothing significant. I tested whether our search could have.</p>
+        <a class="button" href="#try">Hide a hotspot yourself</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene long shower" data-scene="shower">
+  <div class="pin container split">
+    <div class="words">
+      <h2>What is an <span class="whole">ultra-high-energy</span> cosmic ray?</h2>
+      <p>A single particle from space, smaller than an atom, with the energy of a tennis ball at about 47 km/h. They are the most energetic particles known.</p>
+      <p>When one hits the air, it bursts into a shower of new particles, and detectors on the ground work out which direction it came from.</p>
+      <p class="note">The shower is drawn for illustration.</p>
+    </div>
+    <div class="stage" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene long" data-scene="sky">
+  <div class="pin container split flip">
+    <div class="words">
+      <h2>Where do they come from?</h2>
+      <p>Nobody knows for certain. If many arrive from one patch of sky, a source may be there. That patch is a hotspot, and an uneven sky is called anisotropic.</p>
+      <p>The Pierre Auger Observatory in Argentina reported a possible hotspot near the galaxy Centaurus A. My team searched the same 2,635 arrivals and found nothing significant.</p>
+      <div class="key"><i></i><span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span><span>3.0</span></span>Times as crowded as the average sky</div>
+      <p class="note">Each dot is one arrival. This sky is simulated, with no hotspot in it.</p>
+    </div>
+    <div class="stage map"><canvas role="img" aria-label="Map of a simulated sky with 2,635 events. The south is far more crowded than the north."></canvas></div>
+  </div>
+</section>
+
+<section class="scene long" data-scene="crowd">
+  <div class="pin container split flip">
+    <div class="words">
+      <h2>The detector fakes a hotspot</h2>
+      <p>It sees the southern sky much better, so the south always looks crowded. DBSCAN is a method that looks for crowds of points. Here it joins most of the south into one, although nothing is there.</p>
+      <p class="of"><span class="big" id="crowd-raw">2,183</span> events in the biggest crowd</p>
+    </div>
+    <div class="stage map"><canvas role="img" aria-label="The same sky with DBSCAN's biggest crowd lit. It covers most of the south."></canvas></div>
+  </div>
+</section>
+
+<section class="scene long" data-scene="even">
+  <div class="pin container split flip">
+    <div class="words">
+      <h2>Correcting for the detector removes it</h2>
+      <p>I shifted the points so that a random sky looks the same everywhere. The same search now joins far fewer.</p>
+      <p class="of"><span class="big" id="crowd-even">241</span> events in the biggest crowd</p>
+    </div>
+    <div class="stage map"><canvas role="img" aria-label="The sky after evening out. The biggest crowd is now a small patch."></canvas></div>
+  </div>
+</section>
+
+<section class="scene scans" data-scene="scans" id="scans">
+  <div class="pin deck" id="deck" data-open="0">
+    <div class="deck-top">
+      <h2>Three ways to look for a hotspot</h2>
+      <p class="note">The drawing is a small made-up sky with 130 points, 18 of them a hidden group. Orange is what each search picks out.</p>
+    </div>
+    <div class="field">
+      <div class="bay">
+        <div class="stage toy"><canvas id="toy" role="img" aria-label="A small made-up sky with a hidden group. The drawing shows what the open search picks out."></canvas></div>
+        <p class="read" id="read"></p>
+      </div>
+      <button class="rail" style="--i:0" id="rail-0" aria-controls="panel-0" aria-expanded="true"><span>01</span><b>My team’s DBSCAN</b></button>
+      <button class="rail" style="--i:1" id="rail-1" aria-controls="panel-1" aria-expanded="false"><span>02</span><b>Corrected DBSCAN</b></button>
+      <button class="rail" style="--i:2" id="rail-2" aria-controls="panel-2" aria-expanded="false"><span>03</span><b>Circle scan</b></button>
+      <article class="panel" style="--i:0" id="panel-0" aria-labelledby="rail-0">
+        <h3>Draw a circle around every event. If enough others fall inside, it is part of a crowd.</h3>
+        <div class="formula"><math display="block"><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false">{</mo><mi>q</mi><mo>:</mo><mi>d</mi><mo stretchy="false">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>ε</mi><mo stretchy="false">}</mo><mo stretchy="false" form="postfix">|</mo><mo>≥</mo><mi>minPts</mi></mrow></math><p class="note">For an event <i>p</i>, count the events <i>q</i> within a distance <i>ε</i>. If there are at least <i>minPts</i>, counting <i>p</i> itself, <i>p</i> is a core point. Core points in reach of each other join into one crowd.</p></div>
+        <div class="did"><div><h4>What my team did</h4><p>For our class project, we tried 15 mixes of <i>ε</i> and <i>minPts</i> on all the events and looked at the biggest crowd each time.</p></div><div><h4>Where it goes wrong</h4><p>The whole sky gets the same rule. Auger sees the south for longer, so the south can pass with no hotspot there.</p></div></div>
+        <dl><div><dt>Circle radius</dt><dd>10° to 30°</dd></div><div><dt>Settings</dt><dd>15</dd></div><div><dt>Energies</dt><dd>All events</dd></div><div><dt>Found</dt><dd>304 of 1,000</dd></div></dl>
+      </article>
+      <article class="panel" style="--i:1" id="panel-1" aria-labelledby="rail-1">
+        <h3>The same circles, after stretching the sky so that an empty one looks even.</h3>
+        <div class="formula"><math display="block"><mrow><mi>sin</mi><mo>&#8289;</mo><msup><mi>δ</mi><mo>′</mo></msup><mo>=</mo><mn>2</mn><mi>F</mi><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn></mrow></math><p class="note"><i>δ</i> is how far north an event came from. <i>F</i>(<i>δ</i>) is the share of events the detector should see south of that if there were no sources. <i>δ</i>′ is where the event goes on the new map.</p></div>
+        <div class="did"><div><h4>What I changed</h4><p>I evened out the sky, then reset <i>minPts</i> so that a random circle passes only about once in 100 tries. I also searched the higher-energy events on their own.</p></div><div><h4>How it differs</h4><p>It is still DBSCAN, but now the rule is fair everywhere. The south no longer counts as a crowd just because Auger sees it better.</p></div></div>
+        <dl><div><dt>Circle radius</dt><dd>10° to 25°</dd></div><div><dt>Settings</dt><dd>12</dd></div><div><dt>Energies</dt><dd>3 cut-offs, 32 to 50 EeV</dd></div><div><dt>Found</dt><dd>970 of 1,000</dd></div></dl>
+      </article>
+      <article class="panel" style="--i:2" id="panel-2" aria-labelledby="rail-2">
+        <h3>Slide a hoop across the sky and ask whether it holds more than it should.</h3>
+        <div class="formula"><math display="block"><mrow><mi>S</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mo>[</mo><mi>n</mi><mspace width="0.2em"/><mi>ln</mi><mspace width="0.15em"/><mfrac><mi>n</mi><mi>b</mi></mfrac><mo>+</mo><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mi>n</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mi>ln</mi><mspace width="0.15em"/><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi></mrow><mrow><mi>N</mi><mo>−</mo><mi>b</mi></mrow></mfrac><mo>]</mo></mrow></msqrt></mrow></math><p class="note"><i>n</i> is how many events are in the hoop, <i>b</i> is how many the detector should see there without a hotspot, and <i>N</i> is all the events. A bigger <i>S</i> is harder to explain by luck. This is the <span class="whole">Li-Ma</span> formula.</p></div>
+        <div class="did"><div><h4>What I did</h4><p>This is the kind of search Auger uses. I ran my own version to see how close DBSCAN could get to it.</p></div><div><h4>How it differs</h4><p>It never joins events into crowds. It scores one hoop at a time, and <i>b</i> already allows for the detector’s uneven view, so the sky needs no stretching.</p></div></div>
+        <dl><div><dt>Hoop radius</dt><dd>3° to 30°</dd></div><div><dt>Stops</dt><dd>3,409</dd></div><div><dt>Energies</dt><dd>17 cut-offs, 32 to 80 EeV</dd></div><div><dt>Found</dt><dd>969 of 1,000</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="scene demo" data-scene="try" id="try">
+  <div class="pin container">
+    <div class="opening">
+      <h2>Hide a hotspot in the sky</h2>
+      <p class="lead">Then see which of three searches can find it.</p>
+    </div>
+    <div class="bench">
+      <div class="stage map">
+        <canvas id="sky" tabindex="0" role="img" aria-label="Map of a simulated sky with 2,635 cosmic rays. Click to hide a hotspot, or use the arrow keys and Enter."></canvas>
+        <p class="hint" id="hint">Click among the dots</p>
+      </div>
+      <ul class="verdicts" id="verdicts" aria-live="polite">
+        <li><button class="verdict" data-method="team" aria-pressed="false" disabled><span class="who"><i>01</i>My team’s DBSCAN</span><span class="what">Waiting</span><span class="more">The search from our class project</span></button></li>
+        <li><button class="verdict" data-method="corrected" aria-pressed="false" disabled><span class="who"><i>02</i>Corrected DBSCAN</span><span class="what">Waiting</span><span class="more">The same method, after my fixes</span></button></li>
+        <li><button class="verdict" data-method="scan" aria-pressed="false" disabled><span class="who"><i>03</i>Circle scan</span><span class="what">Waiting</span><span class="more">The kind of search Auger uses</span></button></li>
+      </ul>
+      <div class="controls">
+        <label class="slider"><span>Events in the hotspot: <output id="count-out">90</output></span><input type="range" id="count" min="0" max="180" step="10" value="90"></label>
+        <label class="slider"><span>How spread out: <output id="spread-out">15°</output></span><input type="range" id="spread" min="5" max="20" step="1" value="15"></label>
+        <button class="button" id="random">Hide one for me</button>
+        <button class="button quiet" id="many">Try 20 skies</button>
+      </div>
+    </div>
+    <div class="fine">
+      <p class="note" id="status" role="status">90 events spread over 15° is close to the real excess near the galaxy Centaurus A.</p>
+      <label><input type="checkbox" id="show" checked> Show the hidden events</label>
+    </div>
+    <noscript><p class="note">The demo needs JavaScript. The rest of the page works without it.</p></noscript>
+  </div>
+</section>
+
+<section class="scene tally" data-scene="count">
+  <div class="pin container split">
+    <div class="words">
+      <h2>How many of 1,000 hidden hotspots does each search find?</h2>
+      <p class="of"><span class="big" id="found" data-now="304">304</span> of 1,000 found</p>
+      <ul class="methods">
+          <li><button data-found="304" aria-pressed="true"><span>My team’s DBSCAN</span><b>30.4%</b></button></li>
+          <li><button data-found="841" aria-pressed="false"><span>Corrected HDBSCAN</span><b>84.1%</b></button></li>
+          <li><button data-found="958" aria-pressed="false"><span>Corrected kNN</span><b>95.8%</b></button></li>
+          <li><button data-found="969" aria-pressed="false"><span>Circle scan</span><b>96.9%</b></button></li>
+          <li><button data-found="970" aria-pressed="false"><span>Corrected DBSCAN</span><b>97.0%</b></button></li>
+      </ul>
+      <p class="note">Each point is one hidden hotspot, and lit means found. HDBSCAN and kNN are two other ways of spotting crowds.</p>
+    </div>
+    <div class="stage disc" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene" data-scene="fixes">
+  <div class="pin container split">
+    <div class="words">
+      <h2>Which of my fixes mattered?</h2>
+      <p class="of" aria-live="polite"><span class="big" id="mixed" data-now="304">304</span> of 1,000 found</p>
+      <fieldset class="fixes">
+        <legend class="visually-hidden">Fixes to switch on</legend>
+        <label class="fix">Even out the sky <input type="checkbox" role="switch" id="fix-even"></label>
+        <label class="fix">New settings for what counts as a crowd <input type="checkbox" role="switch" id="fix-settings"></label>
+        <label class="fix">Also search only the highest energies <input type="checkbox" role="switch" id="fix-cuts"></label>
+      </fieldset>
+      <p class="note" id="mix-note" role="status">Switch them on and off. Neither of the first two works alone.</p>
+    </div>
+    <div class="stage disc" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene long real" data-scene="real">
+  <div class="pin container">
+    <div class="opening">
+      <h2>What the real sky shows</h2>
+      <p class="note">Brighter means a more unusual circle there. The cyan ring is the strongest one, and the cross is Centaurus A.</p>
+    </div>
+    <div class="stage map"><canvas role="img" aria-label="Map of the real sky. The strongest circle, 27 degrees in radius, sits almost on top of Centaurus A."></canvas></div>
+    <dl class="facts">
+      <div><dt>It points to the right place</dt><dd>The strongest circle is centred 2.5° from Centaurus A. My team’s biggest cluster was 36° away.</dd></div>
+      <div><dt>It is not a discovery</dt><dd>Auger reported this excess first, from the same data, and I knew where to expect it.</dd></div>
+      <div><dt>It is not proof of a source</dt><dd>Luck alone does this well in 38 of 1,000 empty skies, and other galaxies lie in that area too.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="scene end" data-scene="end">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="pin container">
+    <div>
+      <h2>Before you say you found nothing, hide something and look for it.</h2>
+      <div class="links">
+        <a class="button" href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf">Read the paper</a>
+        <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/tree/main/notebooks">See the five notebooks</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
+    <p>Data: <a href="https://doi.org/10.5281/zenodo.6759610">Pierre Auger Collaboration</a>. This project is not affiliated with it. Every sky you can click on here is simulated.</p>
+    <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
+  </div>
+</footer>
+<script src="real-sky.js"></script>
+<script src="scene.js"></script>
+<script src="toy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

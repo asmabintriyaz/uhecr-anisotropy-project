@@ -4,7 +4,7 @@
 
 At which energies and angular scales is the cosmic-ray sky uneven, and which data mining methods can detect it?
 
-**[Read the paper (PDF, 6 pages)](paper/uhecr-anisotropy-paper.pdf)**
+**[See the findings site](https://asmabintriyaz.github.io/uhecr-anisotropy-project/)** · **[Read the paper (PDF, 6 pages)](paper/uhecr-anisotropy-paper.pdf)**
 
 ## How to run
 
@@ -54,7 +54,7 @@ I am rebuilding it on my own to practise the methods we learned in class and to 
 
 | Layer | Question | Data | Status |
 |---|---|---|---|
-| 1. Hotspot | Which methods detect the Centaurus excess? | Auger, E ≥ 32 EeV, 2,635 events | Analysis and paper complete, findings site next |
+| 1. Hotspot | Which methods detect the Centaurus excess? | Auger, E ≥ 32 EeV, 2,635 events | Complete |
 | 2. Dipole | Can they detect a broad, faint pattern? | Auger, E ≥ 8 EeV, about 30,000 events | Planned |
 | 3. North | Can they recover the Telescope Array hotspot? | Telescope Array, E > 57 EeV, 72 events | Planned |
 | 4. Learned detector | Does a neural network trained on simulated skies do better? | Simulations | Planned |
@@ -83,13 +83,14 @@ scripts/            settings check and simulated-sky scoring
 src/                loading, sphere geometry, simulation, search methods, plotting
 tests/              checks on the helpers
 reports/figures/    figures for the paper and the findings site
+docs/               the findings site
 paper/              the paper as a PDF
 ANALYSIS_PLAN.md    choices fixed before the search is run on the real sky
 ```
 
 ## Acknowledgements
 
-The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts and most of the explanations in the notebooks. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions.
+The code in this repository is written from scratch, with the team version as the baseline. Claude, an AI assistant made by Anthropic, was used throughout. It wrote the shared Python source files, most of the scripts, most of the explanations in the notebooks and the findings site in `docs/`. I wrote the analysis in notebooks 01, 02 and 05 with its guidance, and rewrote notebooks 03 and 04 starting from its versions.
 
 This project uses public data from the Pierre Auger Collaboration and is not affiliated with it.
 
