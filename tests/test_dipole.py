@@ -88,3 +88,15 @@ def test_weighted_knn_matches_a_full_sort():
         last = order[np.arange(1500), (total >= k - 0.5).argmax(axis=1)]
         expected.append((k / (1500 * (1 - closeness[np.arange(1500), last]) / 2)).max())
     assert np.allclose(highest_density(sky, weight, ks=ks), expected, rtol=1e-3)
+
+
+def test_all_scores_match_the_separate_searches():
+    from src.dipole import (COLUMNS, RAYLEIGH, all_scores, dbscan_scores, highest_density, make_sky,
+                            neighbours_for, scan_scores)
+    # with Layer 1's number of events, kNN gets Layer 1's neighbour counts back
+    assert list(neighbours_for(2635)[:4]) == [25, 50, 100, 150]
+    job = ("dipole", 6, 0.15, 2635)
+    row = all_scores(job)
+    assert sorted(sum(COLUMNS.values(), [])) == list(range(RAYLEIGH)) and len(row) == RAYLEIGH + 1
+    assert np.allclose(row[:2], scan_scores(job)) and np.allclose(row[2:9], dbscan_scores(job))
+    assert np.allclose(row[9:17], highest_density(make_sky(job), ks=neighbours_for(2635)))

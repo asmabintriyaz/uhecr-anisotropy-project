@@ -180,6 +180,15 @@ On 30 December 2026, Asma ran the three searches on the real sky by mistake befo
 - **No distance limit:** no rule said how close the best circle must be to count as locating the dipole. A limit of 30 deg had been suggested, but it was not recorded. Both best circles are further away than that, at 38 and 32 deg, so neither is called a location.
 - **Nothing was changed after the run.** Claude repeated it once with the same code and settings to check the numbers, and got the same results.
 
+### Notebook 08: details settled before the simulations were run
+
+Written on 30 December 2026, after the run on the real sky.
+
+- **Fewer events:** luck is bigger with fewer events, so each number of events gets its own 1,000 empty skies for the p-values. The neighbour counts of kNN shrink with the number of events, so that it keeps its reach. With 2,635 events, the as-built counts are Layer 1's 25, 50, 100 and 150 again.
+- **Comparison:** the Rayleigh test from notebook 06 runs on the same skies. It is made for dipoles, so it shows how well a search could do. Its p-value comes from its formula.
+- **Already seen:** to check how far the scan's best circle usually lands from the dipole, Claude ran the circle scan on 200 other skies with a 6.5% dipole, and saw how many it found. Nothing was changed because of it, and those skies are not used.
+- **The skies are scored once,** by `scripts/run_dipole_simulations.py`, and reported whatever they show.
+
 ## Layers
 
 1. Hotspot: Auger, E >= 32 EeV, 2,635 events

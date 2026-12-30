@@ -229,3 +229,33 @@ def highest_density(sky, weight=None, ks=KS, block=8):
 
 def knn_scores(job):
     return highest_density(make_sky(job))
+
+
+# --- All searches on the same sky, for notebook 08 ----------------------------------------------
+# The columns that all_scores returns, for each search
+COLUMNS = {
+    "Circle scan, as built": [0],
+    "Circle scan, widened": [1],
+    "Corrected DBSCAN, as built": [2, 3, 4, 5],
+    "Corrected DBSCAN, widened": [6, 7, 8],
+    "Corrected kNN, as built": [9, 10, 11, 12],
+    "Corrected kNN, widened": [13, 14, 15, 16],
+}
+RAYLEIGH = 17                                   # the last column is the strength from the Rayleigh test
+
+
+def neighbours_for(n):
+    """The neighbour counts that keep kNN's reach on the sky when there are n events."""
+    return np.round(KS * n / N_EVENTS).astype(int)
+
+
+def all_scores(job):
+    """Every score of one simulated sky, in the order of COLUMNS, then the Rayleigh strength."""
+    sky = make_sky(job)
+    circles = scan(sky)
+    return np.concatenate([
+        [circles[:, AS_BUILT].max(), circles[:, ~AS_BUILT].max()],
+        largest_clusters(sky),
+        highest_density(sky, ks=neighbours_for(len(sky))),
+        [rayleigh(to_radec(sky)[0])[0]],
+    ])
