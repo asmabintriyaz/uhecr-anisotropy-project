@@ -107,6 +107,65 @@ Written on 29 December 2026, before any of these combinations were scored on ski
 - **Mattered most** means the largest average effect, if the 95% range of its lead over the second largest does not include zero. Otherwise it is a tie. If a fix helps in some combinations and hurts in others, that is reported alongside the average.
 - **Limit:** the answer is for this one kind of hotspot, and for DBSCAN only.
 
+## Layer 2: predictions
+
+Written on 30 December 2026, before any hotspot method was run on a sky with a dipole and before the real event list was opened for analysis. The only trial before this was the Rayleigh test on 300 simulated skies per event count.
+
+**Case:** a 6.5% dipole hidden in simulated skies of 32,187 events. Found means a corrected p-value of 0.05 or less.
+
+These are Asma's predictions, in Asma's own words.
+
+As built, out of 100 dipoles:
+
+- Circle scan: 60 because a 30° circle catches part of the fuller side, but the extra is only a few times bigger than luck, and the scan tries so many circles that luck scores high too.
+- DBSCAN: 75 because its rule for "crowded" sits just above what luck gives, so a small boost on the fuller side could push lots of dots over the line and join them into one big cluster.
+- kNN: 10 because 150 neighbours reach only about 8°, and there the dipole adds about 10 dots while luck wobbles by about 12.
+
+Widened:
+
+- Circle scan: 97 because a 90° circle covers half the sky, which is the same shape as the dipole.
+- DBSCAN: 95 because wider circles hold more dots, so luck matters less and the fuller side stands out.
+- kNN: 90 because thousands of neighbours smooth out the luck, but it still judges the sky by its single most crowded spot.
+
+Closest to the Rayleigh test: the widened circle scan.
+
+**Definition of "as built" for kNN, settled on 30 December 2026 after the predictions above and before any run:** it keeps Layer 1's reach on the sky, not its neighbour counts. The counts grow with the number of events, so 150 of 2,635 becomes about 1,830 of 32,187, a reach of about 28 degrees. The circle scan and DBSCAN also keep their sizes in degrees. The first kNN prediction (10) assumed 150 neighbours, because the method had been described to Asma unclearly.
+
+Revised kNN prediction, as built: 55 out of 100, because the dipole adds almost 3 wobbles at its busiest spot, but luck's best spot in the whole sky often gets close to that too.
+
+For comparison, these are the guesses of Claude, the AI assistant, from arithmetic only. Asma saw them after giving all the predictions above.
+
+| Method | Asma, as built | Claude, as built | Asma, widened | Claude, widened |
+|---|---|---|---|---|
+| Circle scan | 60 | 45 | 97 | 99 |
+| Corrected DBSCAN | 75 | 85 | 95 | 90 |
+| Corrected kNN | 55 | 65 | 90 | 97 |
+
+## Layer 2: settings
+
+The published result was known when these were chosen, including the dipole's strength and direction.
+
+| Choice | Value | Reason |
+|---|---|---|
+| Events | All 32,187, no energy cuts | The public file has no energies |
+| Circle scan, as built | Radii 3 to 30 deg in steps of 3, same positions as Layer 1 | Layer 1 without its energy cuts |
+| Circle scan, widened | 45, 60, 75 and 90 deg | 90 deg is half the sky, the widest useful circle |
+| DBSCAN, as built | 10, 15, 20 and 25 deg, with Layer 1's rule for minPts | Unchanged |
+| DBSCAN, widened | 30, 45 and 60 deg, same rule for minPts | Wider circles may join the whole sky into one cluster; to be checked on simulated skies |
+| kNN, as built | k = 305, 611, 1,222 and 1,832 | Layer 1's 25, 50, 100 and 150, scaled to 32,187 events |
+| kNN, widened | k = 4,714, 8,047, 11,928 and 16,093 | Expected to reach 45, 60, 75 and 90 deg on an even sky |
+| Dipole strengths | 2, 4, 6.5, 10 and 15% | Weak to strong, around the published 6.5% |
+| Dipole direction | RA 100 deg, Dec -24 deg | The published direction |
+| Empty skies | 1,000 for p-values and 1,000 others for false alarms | As in Layer 1 |
+| Dipole skies | 1,000 at 6.5%, 200 at each other strength | The main case is measured most precisely |
+| Fewer events | 6.5% with 2,635, 8,000 and 16,000 events, 200 skies each | Shows what more data buys |
+| Found | Corrected p-value of 0.05 or less | As in Layer 1 |
+
+- **As built and widened are separate methods,** each with its own corrected p-value.
+- **First gate:** on the real file, the weighted Rayleigh test must give a strength of 4.6 to 4.8% and a direction of 95 to 105 deg. If not, nothing else is run on the real sky until the mistake is found.
+- **Still open:** how accurate the rebuilt coverage must be. This is fixed in notebook 06, using simulated skies, before any hotspot method is run on the real sky.
+- **Changes:** settings may change after tests on simulated skies. Every change is listed here, with its reason, before the real run.
+
 ## Layers
 
 1. Hotspot: Auger, E >= 32 EeV, 2,635 events
