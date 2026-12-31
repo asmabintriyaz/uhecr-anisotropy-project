@@ -22,11 +22,16 @@
   <strong>Asma Riyaz</strong>
   <nav aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
-    <a href="layer-1.html">Layer 1</a>
-    <a href="layer-2.html">Layer 2</a>
-    <a href="layer-3.html">Layer 3</a>
-    <a href="layer-4.html">Layer 4</a>
-    <a href="layer-5.html">Layer 5</a>
+    <details class="menu">
+      <summary>Layers</summary>
+      <div class="drop">
+        <a href="layer-1.html" data-layer="1"><span>Layer 1</span>The hotspot</a>
+        <a href="layer-2.html" data-layer="2"><span>Layer 2</span>The dipole</a>
+        <a href="layer-3.html" data-layer="3"><span>Layer 3</span>The northern sky</a>
+        <a href="layer-4.html" data-layer="4"><span>Layer 4</span>A search that learns</a>
+        <a href="layer-5.html" data-layer="5"><span>Layer 5</span>The full sky</a>
+      </div>
+    </details>
     <a href="about.html">About</a>
     <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
   </nav>
@@ -245,11 +250,11 @@
       <p class="note">Each layer tries the searches on something new. For each one, I fix the settings, learn what luck looks like, search the real sky, then hide a pattern and see who finds it. <a href="about.html#how">How I work</a></p>
     </div>
     <ol class="rows">
-      <li><a href="layer-1.html"><span class="n">1</span><b>The hotspot</b><span class="q">Why did my team miss the crowded patch near Centaurus A?</span><span class="s">Complete</span></a></li>
-      <li><a href="layer-2.html"><span class="n">2</span><b>The dipole</b><span class="q">Can the same searches notice a faint pattern half the sky wide?</span><span class="s">Analysis complete</span></a></li>
-      <li><a href="layer-3.html"><span class="n">3</span><b>The northern sky</b><span class="q">Does it work with another detector and far less data?</span><span class="s">Planned</span></a></li>
-      <li><a href="layer-4.html"><span class="n">4</span><b>A search that learns</b><span class="q">Can a neural network do better?</span><span class="s">Planned</span></a></li>
-      <li><a href="layer-5.html"><span class="n">5</span><b>The full sky</b><span class="q">What do two detectors show together?</span><span class="s">Planned</span></a></li>
+      <li><a href="layer-1.html" data-layer="1"><span class="n">1</span><b>The hotspot</b><span class="q">Why did my team miss the crowded patch near Centaurus A?</span><span class="s">Complete</span></a></li>
+      <li><a href="layer-2.html" data-layer="2"><span class="n">2</span><b>The dipole</b><span class="q">Can the same searches notice a faint pattern half the sky wide?</span><span class="s">Analysis complete</span></a></li>
+      <li><a href="layer-3.html" data-layer="3"><span class="n">3</span><b>The northern sky</b><span class="q">Does it work with another detector and far less data?</span><span class="s">Planned</span></a></li>
+      <li><a href="layer-4.html" data-layer="4"><span class="n">4</span><b>A search that learns</b><span class="q">Can a neural network do better?</span><span class="s">Planned</span></a></li>
+      <li><a href="layer-5.html" data-layer="5"><span class="n">5</span><b>The full sky</b><span class="q">What do two detectors show together?</span><span class="s">Planned</span></a></li>
     </ol>
   </div>
 </section>
@@ -281,5 +286,6 @@
 <script src="sky.js"></script>
 <script src="toy.js"></script>
 <script src="app.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

@@ -14,18 +14,23 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="4">
+<body data-page="4" data-layer="4">
 <canvas id="space" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"></div>
 <header class="top">
   <strong>Asma Riyaz</strong>
   <nav aria-label="Main">
     <a href="index.html">Home</a>
-    <a href="layer-1.html">Layer 1</a>
-    <a href="layer-2.html">Layer 2</a>
-    <a href="layer-3.html">Layer 3</a>
-    <a href="layer-4.html" aria-current="page">Layer 4</a>
-    <a href="layer-5.html">Layer 5</a>
+    <details class="menu" data-on>
+      <summary>Layers</summary>
+      <div class="drop">
+        <a href="layer-1.html" data-layer="1"><span>Layer 1</span>The hotspot</a>
+        <a href="layer-2.html" data-layer="2"><span>Layer 2</span>The dipole</a>
+        <a href="layer-3.html" data-layer="3"><span>Layer 3</span>The northern sky</a>
+        <a href="layer-4.html" data-layer="4" aria-current="page"><span>Layer 4</span>A search that learns</a>
+        <a href="layer-5.html" data-layer="5"><span>Layer 5</span>The full sky</a>
+      </div>
+    </details>
     <a href="about.html">About</a>
     <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
   </nav>
@@ -60,7 +65,7 @@
       <p>Not started. The settings will go into <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/ANALYSIS_PLAN.md">my public plan</a> before I search the real sky.</p>
     </div>
   </section>
-  <nav class="turn" aria-label="Other pages"><a href="layer-3.html"><span>Before</span>Layer 3: the northern sky</a><a href="layer-5.html"><span>Next</span>Layer 5: the full sky</a></nav>
+  <nav class="turn" aria-label="Other pages"><a href="layer-3.html" data-layer="3"><span>Before</span>Layer 3: the northern sky</a><a href="layer-5.html" data-layer="5"><span>Next</span>Layer 5: the full sky</a></nav>
 </div>
 </main>
 
@@ -74,5 +79,6 @@
 <script src="scene.js"></script>
 <script src="sky.js"></script>
 <script src="layers.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

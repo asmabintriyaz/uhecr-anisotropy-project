@@ -41,9 +41,12 @@ const Scene = (() => {
   }
   const buffer = (data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); return b; };
 
-  let dots, rim, stars, dust, haze, small, seeds, starData, quad;
+  /* the drawn pictures of the planned layers take their layer's colour; maps never do, since colour means something there */
+  const tint = { 3: [0.729, 0.047, 0.412, 1], 4: [0.914, 0.322, 0, 1], 5: [0.980, 0.569, 0.027, 1] }[document.body.dataset.page] || [0, 0, 0, 0];
+  let most = 0, dots, rim, stars, dust, haze, small, seeds, starData, quad;
   const STARS = 1700;
   function setup() {
+    most = gl.MAX || (gl.getExtension("EXT_blend_minmax") || {}).MAX_EXT || 0;
     dots = program(`
       attribute vec3 pA, pB; attribute vec4 lA, lB; attribute vec2 seed;
       uniform mat3 rA, rB; uniform vec4 cA, cB; uniform vec2 res; uniform vec3 mouse; uniform float t, dpr, swing, calm, top, climb;
@@ -63,15 +66,16 @@ const Scene = (() => {
         gl_Position = vec4(at / res * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
         gl_PointSize = glow < 0.004 ? 0.0 : size * 5.0 * dpr;
       }`, `
-      varying float heat, glow; uniform float solid; ${INFERNO}
+      varying float heat, glow; uniform float solid; uniform vec4 tint; ${INFERNO}
       void main() {
         float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;
         float light = smoothstep(0.42, 0.24, r) + 0.42 * (1.0 - solid * 0.75) * pow(1.0 - r, 2.2);
         vec3 c = mix(inferno(heat), vec3(0.36, 0.93, 1.0), smoothstep(1.2, 1.8, heat));
-        gl_FragColor = vec4(c * light * min(glow, mix(9.0, 1.0, solid)), min(1.0, light * glow) * solid);
+        c = mix(c, tint.rgb * (0.35 + 0.9 * heat), tint.a);
+        gl_FragColor = vec4(mix(c * light * min(glow, mix(9.0, 1.0, solid)), tint.rgb * min(1.0, light * glow * (0.6 + 1.4 * heat)), tint.a), min(1.0, light * glow) * solid);
       }`);
     rim = program(`attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`, `
-      uniform vec2 res; uniform vec4 globe; uniform float dpr; ${INFERNO}
+      uniform vec2 res; uniform vec4 globe, tint; uniform float dpr; ${INFERNO}
       float grain(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       void main() {
         vec2 at = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / dpr, v = (at - globe.xy) / globe.z;
@@ -79,7 +83,7 @@ const Scene = (() => {
         float outside = d > 1.0 ? exp(-(d - 1.0) * 9.0) * 0.55 + exp(-(d - 1.0) * 70.0) * 0.75 : 0.0;
         float inside = d <= 1.0 ? exp(-(1.0 - d) * 26.0) * 0.8 + exp(-(1.0 - d) * 5.0) * 0.16 : 0.0;
         float light = (outside + inside) * up * globe.w;
-        vec3 c = inferno(0.18 + 0.66 * clamp(light, 0.0, 1.0)) * light * 1.15;
+        vec3 c = mix(inferno(0.18 + 0.66 * clamp(light, 0.0, 1.0)), tint.rgb, tint.a) * mix(light * 1.15, min(light, 0.85), tint.a);
         c += (grain(gl_FragCoord.xy) - 0.5) / 255.0 * 1.5;
         float body = smoothstep(1.004, 0.996, d) * globe.w * 0.94;
         gl_FragColor = vec4(max(c, 0.0), body);
@@ -200,17 +204,18 @@ const Scene = (() => {
 
     for (const [k, s, w] of [[a, A, 1 - t], [b, B, a === b ? 0 : t]]) if (s.glow * w > 0.01) {
       const c = spot(k); gl.useProgram(rim.p); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); attach(rim.at.p, quad, 2);
-      gl.uniform2f(rim.u.res, W, H); gl.uniform1f(rim.u.dpr, dpr); gl.uniform4f(rim.u.globe, c[0], c[1], c[2] * 1.025, s.glow * w * w); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(rim.u.res, W, H); gl.uniform1f(rim.u.dpr, dpr); gl.uniform4fv(rim.u.tint, tint); gl.uniform4f(rim.u.globe, c[0], c[1], c[2] * 1.025, s.glow * w * w); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     advance(A, now); if (B !== A) advance(B, now);
     gl.useProgram(dots.p); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     attach(dots.at.pA, A.pb, 3); attach(dots.at.pB, B.pb, 3); attach(dots.at.lA, A.lb, 4); attach(dots.at.lB, B.lb, 4); attach(dots.at.seed, seeds, 2);
     gl.uniformMatrix3fv(dots.u.rA, false, turning(A)); gl.uniformMatrix3fv(dots.u.rB, false, turning(B));
     gl.uniform4fv(dots.u.cA, spot(a)); gl.uniform4fv(dots.u.cB, spot(b));
-    gl.uniform2f(dots.u.res, W, H); gl.uniform1f(dots.u.t, t); gl.uniform1f(dots.u.dpr, dpr); gl.uniform1f(dots.u.swing, B.swing);
+    gl.uniform2f(dots.u.res, W, H); gl.uniform1f(dots.u.t, t); gl.uniform1f(dots.u.dpr, dpr); gl.uniform4fv(dots.u.tint, tint); gl.uniform1f(dots.u.swing, B.swing);
     gl.uniform3f(dots.u.mouse, mouse.x, mouse.y, mouse.z);
     gl.uniform1f(dots.u.calm, of("calm")); gl.uniform1f(dots.u.climb, of("climb")); gl.uniform1f(dots.u.solid, of("solid"));
-    gl.uniform1f(dots.u.top, 0); gl.drawArrays(gl.POINTS, 0, N);
+    if (tint[3] && most) gl.blendEquation(most);      // overlapping points keep the layer's colour instead of adding up to a brighter one
+    gl.uniform1f(dots.u.top, 0); gl.drawArrays(gl.POINTS, 0, N); gl.blendEquation(gl.FUNC_ADD);
     if (of("solid") > 0.9) { gl.uniform1f(dots.u.top, 1); gl.drawArrays(gl.POINTS, 0, N); }      // hotspots stay on top
   }
 

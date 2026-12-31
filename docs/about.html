@@ -21,11 +21,16 @@
   <strong>Asma Riyaz</strong>
   <nav aria-label="Main">
     <a href="index.html">Home</a>
-    <a href="layer-1.html">Layer 1</a>
-    <a href="layer-2.html">Layer 2</a>
-    <a href="layer-3.html">Layer 3</a>
-    <a href="layer-4.html">Layer 4</a>
-    <a href="layer-5.html">Layer 5</a>
+    <details class="menu">
+      <summary>Layers</summary>
+      <div class="drop">
+        <a href="layer-1.html" data-layer="1"><span>Layer 1</span>The hotspot</a>
+        <a href="layer-2.html" data-layer="2"><span>Layer 2</span>The dipole</a>
+        <a href="layer-3.html" data-layer="3"><span>Layer 3</span>The northern sky</a>
+        <a href="layer-4.html" data-layer="4"><span>Layer 4</span>A search that learns</a>
+        <a href="layer-5.html" data-layer="5"><span>Layer 5</span>The full sky</a>
+      </div>
+    </details>
     <a href="about.html" aria-current="page">About</a>
     <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
   </nav>
@@ -78,7 +83,7 @@
       <p>Layer 1 uses 2,635 cosmic rays <a href="https://doi.org/10.5281/zenodo.6759610">released in 2022</a>, and Layer 2 uses 32,187 <a href="https://doi.org/10.1126/science.aan4338">published in 2017</a>. Both come from the Pierre Auger Collaboration. This project is not affiliated with it.</p>
     </div>
   </section>
-  <nav class="turn" aria-label="Other pages"><a href="layer-5.html"><span>Before</span>Layer 5: the full sky</a><a href="index.html"><span>Next</span>Home</a></nav>
+  <nav class="turn" aria-label="Other pages"><a href="layer-5.html" data-layer="5"><span>Before</span>Layer 5: the full sky</a><a href="index.html"><span>Next</span>Home</a></nav>
 </div>
 </main>
 
@@ -92,5 +97,6 @@
 <script src="scene.js"></script>
 <script src="sky.js"></script>
 <script src="layers.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
