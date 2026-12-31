@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 3: the northern sky. Ultra-high-energy cosmic rays</title>
+<meta name="description" content="Layer 3 of my cosmic-ray project, planned: the same searches on the northern sky, seen by the Telescope Array.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='9' fill='%2357106e'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23fca50a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="3">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <strong>Asma Riyaz</strong>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="layer-1.html">Layer 1</a>
+    <a href="layer-2.html">Layer 2</a>
+    <a href="layer-3.html" aria-current="page">Layer 3</a>
+    <a href="layer-4.html">Layer 4</a>
+    <a href="layer-5.html">Layer 5</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene intro" data-scene="intro">
+  <div class="pin">
+    <div class="container split">
+      <div class="words">
+        <p class="tag">Layer 3: the northern sky</p>
+        <h1>Does it work on another detector?</h1>
+        <p class="lead">Auger is in Argentina and never sees the far north. The Telescope Array in Utah does, and in 2014 it reported a hotspot of its own.</p>
+      </div>
+      <div class="view"><div class="stage disc" aria-hidden="true"></div><p class="note">Drawn for illustration.</p></div>
+    </div>
+    <dl class="strip"><div><dt>Cosmic rays</dt><dd>72</dd></div><div><dt>Energy</dt><dd>Above 57 EeV</dd></div><div><dt>Detector</dt><dd>Telescope Array</dd></div><div><dt>Status</dt><dd>Planned</dd></div></dl>
+  </div>
+</section>
+<div class="scene rest" data-scene="rest">
+  <div class="stage" aria-hidden="true"></div>
+  <section class="block">
+    <h2>The plan</h2>
+    <div class="body">
+      <p class="say">Run the same searches on 72 cosmic rays from the north and see whether they recover the reported hotspot.</p>
+      <p>The sky, the detector and the amount of data all change. Layer 2 showed how much harder a search gets with less data, so I expect 72 to be a hard test.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>The data</h2>
+    <div class="body">
+      <p>R. U. Abbasi et al. (Telescope Array), <i>Astrophys. J. Lett.</i> 790, L21 (2014), <a href="https://arxiv.org/abs/1404.5890">arXiv:1404.5890</a>.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Where it stands</h2>
+    <div class="body">
+      <p>Not started. The settings will go into <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/ANALYSIS_PLAN.md">my public plan</a> before I search the real sky.</p>
+    </div>
+  </section>
+  <nav class="turn" aria-label="Other pages"><a href="layer-2.html"><span>Before</span>Layer 2: the dipole</a><a href="layer-4.html"><span>Next</span>Layer 4: a search that learns</a></nav>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
+    <p>Data: Pierre Auger Collaboration, for the <a href="https://doi.org/10.5281/zenodo.6759610">hotspot</a> and the <a href="https://doi.org/10.1126/science.aan4338">dipole</a>. This project is not affiliated with it. </p>
+    <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
+  </div>
+</footer>
+<script src="scene.js"></script>
+<script src="sky.js"></script>
+<script src="layers.js"></script>
+</body>
+</html>

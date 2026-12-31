@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 1: the hotspot. Ultra-high-energy cosmic rays</title>
+<meta name="description" content="Layer 1 of my cosmic-ray project: why my team’s search missed the excess near Centaurus A, and what it took to find it.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='9' fill='%2357106e'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23fca50a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="1">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <strong>Asma Riyaz</strong>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="layer-1.html" aria-current="page">Layer 1</a>
+    <a href="layer-2.html">Layer 2</a>
+    <a href="layer-3.html">Layer 3</a>
+    <a href="layer-4.html">Layer 4</a>
+    <a href="layer-5.html">Layer 5</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene intro" data-scene="intro">
+  <div class="pin">
+    <div class="container split">
+      <div class="words">
+        <p class="tag">Layer 1: the hotspot</p>
+        <h1>Why did we miss the hotspot?</h1>
+        <p class="lead">Auger reported a crowded patch near the galaxy Centaurus A. My team searched the same data and found nothing significant. I tested whether our search could have found it.</p>
+      </div>
+      <div class="view"><div class="stage map"><canvas role="img" aria-label="Map of the real sky. The strongest circle sits almost on top of the galaxy Centaurus A."></canvas></div><p class="note">The real sky. Brighter means a more unusual circle there, the ring is the strongest one, and the cross is Centaurus A.</p></div>
+    </div>
+    <dl class="strip"><div><dt>Cosmic rays</dt><dd>2,635</dd></div><div><dt>Energy</dt><dd>32 EeV or more</dd></div><div><dt>Searches compared</dt><dd>5</dd></div><div><dt>Status</dt><dd>Complete</dd></div></dl>
+  </div>
+</section>
+<div class="scene rest" data-scene="rest">
+  <div class="stage" aria-hidden="true"></div>
+  <section class="block">
+    <h2>What I did</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Looked at the data</h3><p>Auger sees the south for longer than the north. That alone creates a false 32% excess of close pairs.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/01_eda.ipynb">Notebook 01</a></li>
+        <li><span class="n">02</span><div><h3>Built skies with nothing in them</h3><p>I worked out how long Auger watches each part of the sky and simulated 1,000 empty skies from it. The expected counts match the published ones to within 0.4 events.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/02_preprocessing.ipynb">Notebook 02</a></li>
+        <li><span class="n">03</span><div><h3>Searched the real sky</h3><p>I ran my team’s DBSCAN, a circle scan like Auger’s, and corrected versions of DBSCAN, HDBSCAN and kNN.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/03_modelling.ipynb">Notebook 03</a></li>
+        <li><span class="n">04</span><div><h3>Hid hotspots and looked for them</h3><p>I hid a hotspot like the one near Centaurus A in 1,000 new skies and counted how often each search found it.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/04_evaluation.ipynb">Notebook 04</a></li>
+        <li><span class="n">05</span><div><h3>Took my fixes apart</h3><p>I had changed three things at once, so I tested all eight ways of switching them on and off. Evening out the sky and choosing new settings only work together.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/05_ablation.ipynb">Notebook 05</a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What I found</h2>
+    <div class="body">
+      <p class="say">Corrected for the detector, DBSCAN finds 97% of hidden hotspots. My team’s version finds 30%.</p>
+      <div class="scroll"><table class="power"><caption>A smaller p-value is harder to explain by luck. Found means out of 1,000 hidden hotspots.</caption>
+        <thead><tr><td></td><th scope="col">p-value, real sky</th><th scope="col">Found</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Corrected DBSCAN</th><td>0.019</td><td>97.0%</td></tr>
+          <tr><th scope="row">Circle scan</th><td>0.039</td><td>96.9%</td></tr>
+          <tr><th scope="row">Corrected kNN</th><td>0.011</td><td>95.8%</td></tr>
+          <tr><th scope="row">Corrected HDBSCAN</th><td>0.033</td><td>84.1%</td></tr>
+          <tr><th scope="row">My team’s DBSCAN</th><td>0.035</td><td>30.4%</td></tr>
+        </tbody>
+      </table></div>
+      <p>So our quiet result was not good evidence that the sky was empty. <a href="index.html#try">Hide a hotspot yourself</a> to see the searches at work.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>The paper</h2>
+    <div class="body">
+      <p class="say">Why Did Clustering Miss the Centaurus Excess? Detector Coverage and Scale in Cosmic-Ray Data</p>
+      <div class="sheets"><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-1.webp" width="1000" height="1294" loading="lazy" alt="Page 1 of the paper"></a><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-2.webp" width="1000" height="1294" loading="lazy" alt="Page 2 of the paper"></a><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-3.webp" width="1000" height="1294" loading="lazy" alt="Page 3 of the paper"></a><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-4.webp" width="1000" height="1294" loading="lazy" alt="Page 4 of the paper"></a><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-5.webp" width="1000" height="1294" loading="lazy" alt="Page 5 of the paper"></a><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf"><img src="img/paper-1-page-6.webp" width="1000" height="1294" loading="lazy" alt="Page 6 of the paper"></a></div>
+      <p><a class="button" href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf">Read the paper (6 pages)</a></p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What it doesn’t show</h2>
+    <div class="body">
+      <dl class="facts"><div><dt>Not a discovery</dt><dd>Auger reported this excess first, from the same data.</dd></div><div><dt>Not a blind test</dt><dd>I knew where the excess was before I started.</dd></div><div><dt>Not a source</dt><dd>Other galaxies lie in that area too, so this doesn’t show where the cosmic rays come from.</dd></div></dl>
+    </div>
+  </section>
+  <nav class="turn" aria-label="Other pages"><a href="index.html"><span>Before</span>Home</a><a href="layer-2.html"><span>Next</span>Layer 2: the dipole</a></nav>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
+    <p>Data: Pierre Auger Collaboration, for the <a href="https://doi.org/10.5281/zenodo.6759610">hotspot</a> and the <a href="https://doi.org/10.1126/science.aan4338">dipole</a>. This project is not affiliated with it. </p>
+    <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
+  </div>
+</footer>
+<script src="real-sky.js"></script>
+<script src="scene.js"></script>
+<script src="sky.js"></script>
+<script src="layers.js"></script>
+</body>
+</html>

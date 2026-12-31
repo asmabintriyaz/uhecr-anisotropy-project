@@ -20,8 +20,14 @@
 <div class="progress" aria-hidden="true"></div>
 <header class="top">
   <strong>Asma Riyaz</strong>
-  <nav aria-label="Project links">
-    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf">Paper</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="layer-1.html">Layer 1</a>
+    <a href="layer-2.html">Layer 2</a>
+    <a href="layer-3.html">Layer 3</a>
+    <a href="layer-4.html">Layer 4</a>
+    <a href="layer-5.html">Layer 5</a>
+    <a href="about.html">About</a>
     <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
   </nav>
 </header>
@@ -201,6 +207,7 @@
       <div><dt>It is not a discovery</dt><dd>Auger reported this excess first, from the same data, and I knew where to expect it.</dd></div>
       <div><dt>It is not proof of a source</dt><dd>Luck alone does this well in 38 of 1,000 empty skies, and other galaxies lie in that area too.</dd></div>
     </dl>
+    <p class="more-link"><a href="layer-1.html">How I did Layer 1, and the paper</a></p>
   </div>
 </section>
 
@@ -220,12 +227,30 @@
         </tbody>
       </table>
       <p class="note" id="strength-note" role="status">This is the strength Auger published in 2017. On the real sky, every search noticed it except the circle scan with hotspot sizes.</p>
+      <p class="more-link"><a href="layer-2.html">How I did Layer 2</a></p>
     </div>
     <div class="view">
       <div class="stage map"><canvas role="img" aria-label="Map of a simulated sky with a dipole. One side is slightly more crowded than the other, and a cross marks where the dipole points."></canvas></div>
       <div class="key"><i></i><span><span>−6% or less</span><span>As expected</span><span>+6% or more</span></span></div>
       <p class="note">One simulated sky with 32,187 cosmic rays. Each point shows how many fall within 45° of it, compared with an even sky. The cross is where the dipole points.</p>
     </div>
+  </div>
+</section>
+
+<section class="scene layers" data-scene="layers" id="layers">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="pin container">
+    <div class="opening">
+      <h2>The research, in five layers</h2>
+      <p class="note">Each layer tries the searches on something new. For each one, I fix the settings, learn what luck looks like, search the real sky, then hide a pattern and see who finds it. <a href="about.html#how">How I work</a></p>
+    </div>
+    <ol class="rows">
+      <li><a href="layer-1.html"><span class="n">1</span><b>The hotspot</b><span class="q">Why did my team miss the crowded patch near Centaurus A?</span><span class="s">Complete</span></a></li>
+      <li><a href="layer-2.html"><span class="n">2</span><b>The dipole</b><span class="q">Can the same searches notice a faint pattern half the sky wide?</span><span class="s">Analysis complete</span></a></li>
+      <li><a href="layer-3.html"><span class="n">3</span><b>The northern sky</b><span class="q">Does it work with another detector and far less data?</span><span class="s">Planned</span></a></li>
+      <li><a href="layer-4.html"><span class="n">4</span><b>A search that learns</b><span class="q">Can a neural network do better?</span><span class="s">Planned</span></a></li>
+      <li><a href="layer-5.html"><span class="n">5</span><b>The full sky</b><span class="q">What do two detectors show together?</span><span class="s">Planned</span></a></li>
+    </ol>
   </div>
 </section>
 
@@ -253,6 +278,7 @@
 <script src="real-sky.js"></script>
 <script src="dipole.js"></script>
 <script src="scene.js"></script>
+<script src="sky.js"></script>
 <script src="toy.js"></script>
 <script src="app.js"></script>
 </body>

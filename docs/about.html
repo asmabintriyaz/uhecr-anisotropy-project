@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About. Ultra-high-energy cosmic rays</title>
+<meta name="description" content="Who made this cosmic-ray project, how it is done, and what it builds on.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='9' fill='%2357106e'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23fca50a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <strong>Asma Riyaz</strong>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="layer-1.html">Layer 1</a>
+    <a href="layer-2.html">Layer 2</a>
+    <a href="layer-3.html">Layer 3</a>
+    <a href="layer-4.html">Layer 4</a>
+    <a href="layer-5.html">Layer 5</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene intro" data-scene="intro">
+  <div class="pin">
+    <div class="container split">
+      <div class="words">
+        <p class="tag">About</p>
+        <h1>One question, asked in layers</h1>
+        <p class="lead">At which energies and sizes is the cosmic-ray sky uneven, and which data mining methods can tell? Each layer asks it of a different pattern or a different sky.</p>
+      </div>
+      <div class="view"><div class="stage disc" aria-hidden="true"></div><p class="note">Drawn for illustration.</p></div>
+    </div>
+    <dl class="strip"><div><dt>By</dt><dd>Asma Riyaz</dd></div><div><dt>Studying</dt><dd>Data Science and Artificial Intelligence</dd></div><div><dt>At</dt><dd>University of Doha for Science and Technology</dd></div></dl>
+  </div>
+</section>
+<div class="scene rest" data-scene="rest">
+  <div class="stage" aria-hidden="true"></div>
+  <section class="block" id="start">
+    <h2>How it started</h2>
+    <div class="body">
+      <p>In Fall 2026, this was a group project for DSAI 4102 Applied Data Mining, by Arlene Riona Devasahayarajan, Syeda Maymona Mustafa, Asma Riyaz and Rizan Mohammed. The <a href="https://github.com/Maymona-M/dsai4102-uhecr-anisotropy">team version</a> searched for clusters and found none that were statistically significant.</p>
+      <p>I’m rebuilding it on my own to practise what we learned and to find out why.</p>
+    </div>
+  </section>
+  <section class="block" id="how">
+    <h2>How I work</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>Write the plan first</h3><p>The settings and the rules for judging results go into a <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/ANALYSIS_PLAN.md">public plan</a>. If something changes or goes wrong, the plan says so.</p></div></li>
+        <li><span class="n">2</span><div><h3>Learn what luck looks like</h3><p>I simulate 1,000 skies with nothing in them, seen the way the detector sees them. A result only counts if luck rarely does as well.</p></div></li>
+        <li><span class="n">3</span><div><h3>Search the real sky</h3><p>I use settings that are already fixed, so I can’t adjust them until something shows up.</p></div></li>
+        <li><span class="n">4</span><div><h3>Hide something and look for it</h3><p>I hide a known pattern in new simulated skies and count how often each search finds it. This shows whether finding nothing means anything.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="block" id="ai">
+    <h2>What Claude did</h2>
+    <div class="body">
+      <p>Claude, an AI assistant made by Anthropic, was used throughout. It built this website and wrote the shared code, most of the scripts and most of the explanations in the notebooks. I wrote most of the analysis with its guidance, and in some notebooks I started from its versions.</p>
+      <p>The <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project#acknowledgements">acknowledgements</a> say who did what in each notebook.</p>
+    </div>
+  </section>
+  <section class="block" id="data">
+    <h2>The data</h2>
+    <div class="body">
+      <p>Layer 1 uses 2,635 cosmic rays <a href="https://doi.org/10.5281/zenodo.6759610">released in 2022</a>, and Layer 2 uses 32,187 <a href="https://doi.org/10.1126/science.aan4338">published in 2017</a>. Both come from the Pierre Auger Collaboration. This project is not affiliated with it.</p>
+    </div>
+  </section>
+  <nav class="turn" aria-label="Other pages"><a href="layer-5.html"><span>Before</span>Layer 5: the full sky</a><a href="index.html"><span>Next</span>Home</a></nav>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
+    <p>Data: Pierre Auger Collaboration, for the <a href="https://doi.org/10.5281/zenodo.6759610">hotspot</a> and the <a href="https://doi.org/10.1126/science.aan4338">dipole</a>. This project is not affiliated with it. </p>
+    <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
+  </div>
+</footer>
+<script src="scene.js"></script>
+<script src="sky.js"></script>
+<script src="layers.js"></script>
+</body>
+</html>

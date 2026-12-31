@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 2: the dipole. Ultra-high-energy cosmic rays</title>
+<meta name="description" content="Layer 2 of my cosmic-ray project: can searches built for small hotspots notice a faint pattern that covers half the sky?">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='9' fill='%2357106e'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23fca50a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="2">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <strong>Asma Riyaz</strong>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="layer-1.html">Layer 1</a>
+    <a href="layer-2.html" aria-current="page">Layer 2</a>
+    <a href="layer-3.html">Layer 3</a>
+    <a href="layer-4.html">Layer 4</a>
+    <a href="layer-5.html">Layer 5</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene intro" data-scene="intro">
+  <div class="pin">
+    <div class="container split">
+      <div class="words">
+        <p class="tag">Layer 2: the dipole</p>
+        <h1>Can they find a pattern half the sky wide?</h1>
+        <p class="lead">A dipole has no crowded patch. One side of the sky just sends slightly more cosmic rays than the other. I tested whether the searches from Layer 1 notice it.</p>
+      </div>
+      <div class="view"><div class="stage map"><canvas role="img" aria-label="Map of a simulated sky with a 6.5% dipole. One side is more crowded than the other."></canvas></div><p class="note">A simulated sky with a dipole as strong as the one Auger published. The cross is where it points.</p></div>
+    </div>
+    <dl class="strip"><div><dt>Cosmic rays</dt><dd>32,187</dd></div><div><dt>Energy</dt><dd>8 EeV or more</dd></div><div><dt>Simulated skies</dt><dd>6,400 in the final test</dd></div><div><dt>Status</dt><dd>Analysis complete</dd></div></dl>
+  </div>
+</section>
+<div class="scene rest" data-scene="rest">
+  <div class="stage" aria-hidden="true"></div>
+  <section class="block">
+    <h2>What I did</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="n">06</span><div><h3>Checked the data against the paper</h3><p>Measured from east to west only, the dipole is 4.7% strong and peaks at 100°. That matches the paper. Its full strength, 6.5%, also counts north to south.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/06_dipole_data.ipynb">Notebook 06</a></li>
+        <li><span class="n">07</span><div><h3>Ran the searches</h3><p>I ran the circle scan, DBSCAN and kNN with their hotspot sizes and again with much wider ones, first on simulated skies and then on the real one.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/07_dipole_modelling.ipynb">Notebook 07</a></li>
+        <li><span class="n">08</span><div><h3>Counted how often they work</h3><p>I hid dipoles of five strengths, and tried fewer cosmic rays, to see when each search stops noticing.</p></div><a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/notebooks/08_dipole_evaluation.ipynb">Notebook 08</a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What I found</h2>
+    <div class="body">
+      <p class="say">Searching much wider areas works. All three searches then find more than 99% of dipoles as strong as Auger’s.</p>
+      <div class="scroll"><table class="power"><caption>Found means out of 1,000 simulated skies with a 6.5% dipole. I made my guesses before testing.</caption>
+        <thead><tr><td></td><th scope="col">p-value, real sky</th><th scope="col">My guess</th><th scope="col">Found</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Circle scan, hotspot sizes</th><td>0.101</td><td>60%</td><td>55.7%</td></tr>
+          <tr><th scope="row">Circle scan, wider</th><td>0.001</td><td>97%</td><td>99.9%</td></tr>
+          <tr><th scope="row">DBSCAN, hotspot sizes</th><td>0.003</td><td>75%</td><td>93.2%</td></tr>
+          <tr><th scope="row">DBSCAN, wider</th><td>0.001</td><td>95%</td><td>99.8%</td></tr>
+          <tr><th scope="row">kNN, hotspot sizes</th><td>0.036</td><td>55%</td><td>66.1%</td></tr>
+          <tr><th scope="row">kNN, wider</th><td>0.002</td><td>90%</td><td>99.7%</td></tr>
+        </tbody>
+      </table></div>
+      <p>The amount of data mattered too. With only 2,635 cosmic rays, as in Layer 1, none of the three finds this dipole in more than 20% of skies. <a href="index.html#dipole">Change the dipole’s strength yourself</a>.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>The figures</h2>
+    <div class="body">
+      <figure class="sheet"><img src="img/dipole_power.webp" width="1600" height="638" loading="lazy" alt="Two charts of dipoles found against dipole strength. With hotspot sizes the three searches are far apart. Widened, they are almost the same."><figcaption>Stronger dipoles are easier to find. “As built” means hotspot sizes and “widened” means wider ones. The dotted line is the Rayleigh test, which is made for dipoles.</figcaption></figure>
+      <figure class="sheet"><img src="img/dipole_events.webp" width="1600" height="641" loading="lazy" alt="Two charts of dipoles found against the number of cosmic rays. Every search finds more as the number grows."><figcaption>The same dipole is easier to find with more cosmic rays.</figcaption></figure>
+    </div>
+  </section>
+  <section class="block">
+    <h2>The paper</h2>
+    <div class="body">
+      <p class="say">Layer 2 will have a paper of its own. I haven’t written it yet.</p>
+      <p>Until then, the full analysis is in notebooks 06 to 08.</p>
+    </div>
+  </section>
+  <section class="block">
+    <h2>What it doesn’t show</h2>
+    <div class="body">
+      <dl class="facts"><div><dt>Not a discovery</dt><dd>Auger published this dipole in 2017, from the same data.</dd></div><div><dt>Not a location</dt><dd>The searches notice that the sky is uneven. They don’t measure how strong the dipole is or where it points.</dd></div><div><dt>One step out of order</dt><dd>I ran the real sky by mistake before the last changes to my plan were public. <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/ANALYSIS_PLAN.md">The plan</a> says what was and wasn’t.</dd></div></dl>
+    </div>
+  </section>
+  <nav class="turn" aria-label="Other pages"><a href="layer-1.html"><span>Before</span>Layer 1: the hotspot</a><a href="layer-3.html"><span>Next</span>Layer 3: the northern sky</a></nav>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
+    <p>Data: Pierre Auger Collaboration, for the <a href="https://doi.org/10.5281/zenodo.6759610">hotspot</a> and the <a href="https://doi.org/10.1126/science.aan4338">dipole</a>. This project is not affiliated with it. </p>
+    <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
+  </div>
+</footer>
+<script src="dipole.js"></script>
+<script src="scene.js"></script>
+<script src="sky.js"></script>
+<script src="layers.js"></script>
+</body>
+</html>
