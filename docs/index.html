@@ -204,6 +204,31 @@
   </div>
 </section>
 
+<section class="scene dipole" data-scene="dipole" id="dipole">
+  <div class="pin container split">
+    <div class="words">
+      <h2>Can the searches find a fainter pattern?</h2>
+      <p>At lower energies, Auger found slightly more cosmic rays on one side of the sky than on the other. This is called a dipole. I hid dipoles in simulated skies to see how strong one has to be.</p>
+      <label class="slider"><span>Strength of the dipole: <output id="strength-out">6.5%</output></span><input type="range" id="strength" min="0" max="5" step="1" value="3"></label>
+      <table class="power">
+        <caption>Skies where it noticed something, out of <span id="power-of">1,000</span></caption>
+        <thead><tr><td></td><th scope="col">Hotspot sizes</th><th scope="col">Much wider</th></tr></thead>
+        <tbody id="power">
+          <tr><th scope="row">Circle scan</th><td>55.7%</td><td>99.9%</td></tr>
+          <tr><th scope="row">Corrected DBSCAN</th><td>93.2%</td><td>99.8%</td></tr>
+          <tr><th scope="row">Corrected kNN</th><td>66.1%</td><td>99.7%</td></tr>
+        </tbody>
+      </table>
+      <p class="note" id="strength-note" role="status">This is the strength Auger published in 2017. On the real sky, every search noticed it except the circle scan with hotspot sizes.</p>
+    </div>
+    <div class="view">
+      <div class="stage map"><canvas role="img" aria-label="Map of a simulated sky with a dipole. One side is slightly more crowded than the other, and a cross marks where the dipole points."></canvas></div>
+      <div class="key"><i></i><span><span>−6% or less</span><span>As expected</span><span>+6% or more</span></span></div>
+      <p class="note">One simulated sky with 32,187 cosmic rays. Each point shows how many fall within 45° of it, compared with an even sky. The cross is where the dipole points.</p>
+    </div>
+  </div>
+</section>
+
 <section class="scene end" data-scene="end">
   <div class="stage" aria-hidden="true"></div>
   <div class="pin container">
@@ -211,7 +236,7 @@
       <h2>Before you say you found nothing, hide something and look for it.</h2>
       <div class="links">
         <a class="button" href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/blob/main/paper/uhecr-anisotropy-paper.pdf">Read the paper</a>
-        <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/tree/main/notebooks">See the five notebooks</a>
+        <a href="https://github.com/asmabintriyaz/uhecr-anisotropy-project/tree/main/notebooks">See the notebooks</a>
       </div>
     </div>
   </div>
@@ -221,11 +246,12 @@
 <footer>
   <div class="container">
     <p>By Asma Riyaz, Data Science and Artificial Intelligence, University of Doha for Science and Technology. It builds on a DSAI 4102 group project with Arlene Riona Devasahayarajan, Syeda Maymona Mustafa and Rizan Mohammed.</p>
-    <p>Data: <a href="https://doi.org/10.5281/zenodo.6759610">Pierre Auger Collaboration</a>. This project is not affiliated with it. Every sky you can click on here is simulated.</p>
+    <p>Data: Pierre Auger Collaboration, for the <a href="https://doi.org/10.5281/zenodo.6759610">hotspot</a> and the <a href="https://doi.org/10.1126/science.aan4338">dipole</a>. This project is not affiliated with it. Every sky you can click on here is simulated.</p>
     <p>Page and demo built by Claude, an AI assistant made by Anthropic.</p>
   </div>
 </footer>
 <script src="real-sky.js"></script>
+<script src="dipole.js"></script>
 <script src="scene.js"></script>
 <script src="toy.js"></script>
 <script src="app.js"></script>

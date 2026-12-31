@@ -163,6 +163,23 @@ input[type="range"]::-moz-range-thumb { width: 10px; height: 22px; border: 0; bo
 .facts dt { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 .facts dd { margin: var(--space-xs) 0 0; color: var(--color-ink-2); }
 
+/* the dipole: a slider with the measured strengths, and how often each search noticed it */
+.dipole h2 { font-size: clamp(2rem, 3.3vw, 3.25rem); }
+.dipole .pin { padding-block: var(--space-xl); }
+.dipole .slider { padding: 0; }
+.view { display: grid; gap: var(--space-md); justify-items: center; }
+.view .key { width: 100%; max-width: 460px; }
+.view .key i { background: var(--color-scale-wide); }
+.view .note { text-align: center; }
+.power { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.power caption { text-align: left; font-size: var(--text-sm); color: var(--color-muted); padding-bottom: var(--space-xs); }
+.power th { font-weight: 400; text-align: left; }
+.power thead th { font-size: var(--text-sm); color: var(--color-muted); }
+.power :is(td, thead th) { text-align: right; padding-left: var(--space-md); }
+.power tr { border-top: var(--rule-hair) solid var(--color-rule); }
+.power :is(th, td) { padding-block: var(--space-xs); }
+.power tbody td { color: var(--color-accent); font-weight: 500; }
+
 .end { overflow: clip; }
 .end .pin { align-content: center; justify-items: start; }
 .end .stage { position: absolute; right: -11vw; top: 50%; translate: 0 -50%; width: min(92svh, 78vw); aspect-ratio: 1; }
@@ -226,7 +243,12 @@ footer p { font-size: var(--text-sm); color: var(--color-ink-2); }
   .facts, footer .container { grid-template-columns: minmax(0, 1fr); }
   .facts > div + div, footer p + p { border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
   footer p, footer p:first-child { padding: var(--space-lg) 0; }
-  .real .pin { position: relative; }
+  .real .pin, .dipole .pin { position: relative; }
+  .dipole :is(.words, .view) { display: contents; }      /* title, map, slider, results: the map stays in sight of its slider */
+  .dipole .pin { gap: var(--space-md); }
+  .dipole .view > * { order: 1; justify-self: center; }
+  .dipole .words > :is(.slider, .power, .note) { order: 2; }
+  .dipole .view > .note { order: 3; }
 }
 @media (max-width: 40rem) {
   .verdicts { grid-template-columns: minmax(0, 1fr); }

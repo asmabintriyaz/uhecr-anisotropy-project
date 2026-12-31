@@ -11,6 +11,7 @@
   --color-band: linear-gradient(90deg, #450a69, #ba0c69 33%, #e95200 67%, #fa9107);
   --color-button: oklch(47% 0.2 312); --color-button-hover: oklch(56% 0.21 314); --color-lilac: oklch(80% 0.12 314);
   --color-scale: linear-gradient(90deg, #3f0966, #450a69 4%, #992865 30%, #e35833 61%, #fa9008 80%, #fbc926);
+  --color-scale-wide: linear-gradient(90deg, #1e0c45 0%, #4d0d6c 12.5%, #7c1d6d 25%, #a82e5f 37.5%, #d04545 50%, #ee6a24 62.5%, #fb9b06 75%, #f7d13d 87.5%, #fcffa4 100%);
   --color-line: oklch(70% 0.06 310 / 0.2); --color-edge: oklch(88% 0.05 330 / 0.55);
   --font-display: "Switzer", ui-sans-serif, sans-serif; --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; --font-symbol: Cambria, "STIX Two Text", Georgia, serif; --font-body: "Switzer", ui-sans-serif, sans-serif;
   --container: 1440px; --gutter: 56px; --gap-columns: 40px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 168px;

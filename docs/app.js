@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id), RAD = Math.PI / 180, NORTH = Math.sin(44.8 * RAD), EVENTS = 2635, { N } = Scene;
   const css = getComputedStyle(document.documentElement), color = (n) => css.getPropertyValue("--color-" + n).trim();
   const number = (n) => n.toLocaleString("en"), scene = (name) => Scene.sections.findIndex((s) => s.dataset.scene === name);
-  const [HERO, SHOWER, SKY, CROWD, EVEN, SCANS, TRY, COUNT, FIXES, REAL, END] = ["hero", "shower", "sky", "crowd", "even", "scans", "try", "count", "fixes", "real", "end"].map(scene);
+  const [HERO, SHOWER, SKY, CROWD, EVEN, SCANS, TRY, COUNT, FIXES, REAL, DIPOLE_SKY, END] = ["hero", "shower", "sky", "crowd", "even", "scans", "try", "count", "fixes", "real", "dipole", "end"].map(scene);
   let s0 = 20261126; const rand = () => { s0 = (s0 + 0x6d2b79f5) | 0; let t = Math.imul(s0 ^ (s0 >>> 15), 1 | s0); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const bell = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
 
@@ -108,11 +108,17 @@
     }
     m.c.stroke();
   }
-  const plain = [SKY, CROWD, EVEN, REAL].map((k) => Scene.stages[k].querySelector("canvas"));
+  const plain = [SKY, CROWD, EVEN, REAL, DIPOLE_SKY].map((k) => Scene.stages[k].querySelector("canvas"));
+  function cross(m, at) {
+    const p = project(...unit(...at)); m.c.beginPath();
+    for (const [x, y] of [[1, 0], [0, 1]]) { m.c.moveTo(m.X(p[0]) - 7 * x, m.Y(p[1]) - 7 * y); m.c.lineTo(m.X(p[0]) + 7 * x, m.Y(p[1]) + 7 * y); }
+    for (const [ink, width] of [["paper", 6], ["ink", 2.5]]) { m.c.strokeStyle = color(ink); m.c.lineWidth = width; m.c.stroke(); }
+  }
   function drawNets() {
     plain.forEach((canvas, j) => {
       const m = pen(canvas); net(m);
-      if (j === 3) { ring(m, unit(...REAL_SKY.centre), REAL_SKY.radius, color("cyan"), 2.5); const p = project(...unit(...REAL_SKY.centaurusA)); m.c.strokeStyle = color("ink"); m.c.lineWidth = 2; m.c.beginPath(); for (const [x, y] of [[1, 0], [0, 1]]) { m.c.moveTo(m.X(p[0]) - 7 * x, m.Y(p[1]) - 7 * y); m.c.lineTo(m.X(p[0]) + 7 * x, m.Y(p[1]) + 7 * y); } m.c.stroke(); }
+      if (j === 3) { ring(m, unit(...REAL_SKY.centre), REAL_SKY.radius, color("cyan"), 2.5); cross(m, REAL_SKY.centaurusA); }
+      if (j === 4 && $("strength").value > 0) cross(m, DIPOLE.direction);
     });
     draw();
   }
@@ -218,6 +224,23 @@
     Scene.set(REAL, s);
   }
 
+  /* --- the dipole: one map and one set of results for each strength in notebook 08 --- */
+  {
+    const slider = $("strength"), cells = [...$("power").rows].map((row) => [...row.cells].slice(1)), searches = ["Circle scan", "Corrected DBSCAN", "Corrected kNN"];
+    const notes = ["There is no dipole here, so every find is a false alarm. About 5 in 100 is expected.", "Mostly too faint, even for the Rayleigh test, which is made for dipoles. It notices 41.5%.", "Searching much wider areas makes the biggest difference here.",
+      "This is the strength Auger published in 2017. On the real sky, every search noticed it except the circle scan with hotspot sizes.", "Every search noticed at least 99% of dipoles this strong.", "No search missed one this strong."];
+    const looks = DIPOLE.maps.map((text) => { const l = Scene.blank().look, raw = atob(text); for (let k = 0; k < raw.length; k++) glow(l, k, 0.12 + 0.88 * raw.charCodeAt(k) / 255, 1, 3.6, (k * 0.618) % 1); return l; });
+    let shown = +slider.value;
+    Scene.set(DIPOLE_SKY, Object.assign(Scene.blank(), { pos: Scene.states[REAL].pos.slice(), look: looks[shown].slice(), calm: 1, swing: 0.02 }));
+    const tell = () => {
+      const k = +slider.value, label = k ? DIPOLE.strengths[k] + "%" : "none, an even sky";
+      $("strength-out").textContent = label; slider.setAttribute("aria-valuetext", label); $("strength-note").textContent = notes[k]; $("power-of").textContent = number(DIPOLE.skies[k]);
+      cells.forEach((pair, i) => ["as built", "widened"].forEach((version, j) => { pair[j].textContent = DIPOLE.found[`${searches[i]}, ${version}`][k].toFixed(1) + "%"; }));
+      if (k !== shown) { shown = k; Scene.change(DIPOLE_SKY, { look: looks[k] }, 450); drawNets(); }
+    };
+    slider.addEventListener("input", tell); tell();
+  }
+
   /* --- the demo --- */
   const canvas = $("sky"), buttons = [...document.querySelectorAll(".verdict")];
   const state = { sky: null, heat: null, planted: new Set(), centre: null, result: null, picked: null, cursor: null, count: 90, spread: 15 };
@@ -310,7 +333,7 @@
   $("count").addEventListener("input", slide); $("spread").addEventListener("input", slide); slide();
 
   /* Map lines fade in once the points have landed */
-  const nets = [SKY, CROWD, EVEN, SCANS, REAL, TRY].map((k) => [k, Scene.stages[k].querySelector("canvas")]);
+  const nets = [SKY, CROWD, EVEN, SCANS, REAL, DIPOLE_SKY, TRY].map((k) => [k, Scene.stages[k].querySelector("canvas")]);
   Scene.each((p) => { for (const [k, el] of nets) { const o = Math.max(0, 1 - 2.2 * Math.abs(p - k)).toFixed(2); if (el.dataset.o !== o) { el.dataset.o = o; el.style.opacity = o; } } });
 
   if (document.documentElement.classList.contains("no-space")) $("status").textContent = "This browser can’t draw the points (WebGL is off), but the searches and the text still work.";
