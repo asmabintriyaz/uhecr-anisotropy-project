@@ -229,7 +229,7 @@
     const slider = $("strength"), cells = [...$("power").rows].map((row) => [...row.cells].slice(1)), searches = ["Circle scan", "Corrected DBSCAN", "Corrected kNN"];
     const notes = ["There is no dipole here, so every find is a false alarm. About 5 in 100 is expected.", "Mostly too faint, even for the Rayleigh test, which is made for dipoles. It notices 41.5%.", "Searching much wider areas makes the biggest difference here.",
       "This is the strength Auger published in 2017. On the real sky, every search noticed it except the circle scan with hotspot sizes.", "Every search noticed at least 99% of dipoles this strong.", "No search missed one this strong."];
-    const looks = DIPOLE.maps.map((text) => { const l = Scene.blank().look, raw = atob(text); for (let k = 0; k < raw.length; k++) glow(l, k, 0.12 + 0.88 * raw.charCodeAt(k) / 255, 1, 3.6, (k * 0.618) % 1); return l; });
+    const wait = Array.from({ length: N }, rand), looks = DIPOLE.maps.map((text) => { const l = Scene.blank().look, raw = atob(text); for (let k = 0; k < raw.length; k++) glow(l, k, 0.12 + 0.88 * raw.charCodeAt(k) / 255, 1, 3.6, wait[k]); return l; });
     let shown = +slider.value;
     Scene.set(DIPOLE_SKY, Object.assign(Scene.blank(), { pos: Scene.states[REAL].pos.slice(), look: looks[shown].slice(), calm: 1, swing: 0.02 }));
     const tell = () => {

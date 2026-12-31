@@ -165,6 +165,7 @@ input[type="range"]::-moz-range-thumb { width: 10px; height: 22px; border: 0; bo
 
 /* the dipole: a slider with the measured strengths, and how often each search noticed it */
 .dipole h2 { font-size: clamp(2rem, 3.3vw, 3.25rem); }
+.dipole { scroll-margin-top: calc(-1 * var(--space-3xl)); }      /* a link here lands with the points in place */
 .dipole .pin { padding-block: var(--space-xl); }
 .dipole .slider { padding: 0; }
 .view { display: grid; gap: var(--space-md); justify-items: center; }
